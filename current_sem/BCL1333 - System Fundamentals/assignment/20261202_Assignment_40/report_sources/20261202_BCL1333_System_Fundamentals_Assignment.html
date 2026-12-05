@@ -1,0 +1,456 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>BCL1333 System Fundamentals Assignment</title>
+  <style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: #e5e5e5;
+  font-family: Calibri, Arial, "Helvetica Neue", sans-serif;
+  font-size: 12pt; color: #202A34;
+}
+.sheet {
+  width: 210mm; height: 297mm; background: #ffffff;
+  margin: 0 auto; position: relative; break-after: page;
+  padding: 18mm 20mm 22mm 20mm; overflow: hidden;
+}
+.sheet:last-of-type { break-after: auto; }
+.header {
+  height: 8mm; position: absolute; left: 20mm; right: 20mm; top: 8mm;
+  border-bottom: 0.5pt solid #B8C7D3; font-size: 9.5pt; color: #4A5B6B;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.cover .header { display: none; }
+.content { height: 252mm; position: relative; }
+.footer {
+  position: absolute; bottom: 8mm; left: 20mm; right: 20mm;
+  border-top: 0.5pt solid #B8C7D3; padding-top: 4pt;
+  display: flex; justify-content: space-between; font-size: 9.5pt; color: #4A5B6B;
+}
+.cover .footer { display: none; }
+h1 {
+  font-size: 15.5pt; font-weight: 700; color: #173D57;
+  border-bottom: 1pt solid #B8C7D3; padding-bottom: 3pt;
+  margin: 0 0 8pt 0; line-height: 1.25;
+}
+h1:not(:first-child) { margin-top: 12pt; }
+h2 {
+  font-size: 12.5pt; font-weight: 700; color: #173D57;
+  margin: 9pt 0 5pt 0; line-height: 1.25;
+}
+p {
+  font-size: 11.5pt; line-height: 1.44; margin: 0 0 6pt 0;
+  text-align: justify; orphans: 2; widows: 2;
+}
+table {
+  width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0;
+  table-layout: fixed; font-size: 10pt; line-height: 1.25;
+}
+th, td {
+  padding: 4.5pt 5.5pt; border: 0.5pt solid #BBC7D2;
+  vertical-align: top; overflow-wrap: break-word;
+}
+th { font-weight: 700; background: #F7F9FC; color: #173D57; text-align: left; }
+.caption {
+  font-size: 10pt; font-weight: 700; color: #173D57;
+  margin: 5pt 0 3pt 0; text-align: left;
+}
+pre, code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+pre {
+  background: #F7F9FC; border: 0.5pt solid #BBC7D2; border-radius: 4pt;
+  padding: 6pt 8pt; font-size: 8pt; line-height: 1.26;
+  overflow-x: hidden; white-space: pre-wrap; margin: 4pt 0 6pt 0;
+}
+code { font-size: 9.5pt; background: #F7F9FC; padding: 0 2pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; font-size: 8pt; }
+.mermaid {
+  background: #F7F9FC; border: 0.5pt solid #BBC7D2; border-radius: 4pt;
+  padding: 5pt; margin: 4pt 0; text-align: center;
+}
+.mermaid svg { max-width: 100% !important; max-height: 50mm !important; height: auto !important; }
+#page-6 table th, #page-6 table td { padding: 2.5pt 4.5pt; font-size: 8.8pt; line-height: 1.15; }
+.terminal-shot {
+  border: 0.5pt solid #2B3642; border-radius: 5pt; overflow: hidden;
+  margin: 6pt 0; background: #1B222A;
+}
+.terminal-bar {
+  background: #2B3642; padding: 4pt 8pt; display: flex; align-items: center; gap: 5pt;
+}
+.dot { width: 7pt; height: 7pt; border-radius: 50%; display: inline-block; }
+.dot.red { background: #FF5F56; } .dot.yellow { background: #FFBD2E; } .dot.green { background: #27C93F; }
+.terminal-title { color: #D4DCE4; font-size: 8.5pt; margin-left: 6pt; }
+.terminal-body {
+  background: #1B222A; color: #E6EDF3; border: none; margin: 0;
+  padding: 8pt 10pt; font-size: 8.2pt; line-height: 1.35; border-radius: 0;
+}
+.cover { padding-top: 22mm; }
+.cover-top p { text-align: left; margin: 0 0 4pt 0; font-weight: 700; color: #173D57; }
+.cover-top .uni { font-size: 18pt; letter-spacing: 0.5pt; }
+.cover-top .faculty { font-size: 11.5pt; color: #4A5B6B; }
+.cover-top .programme { font-size: 11.5pt; color: #4A5B6B; margin-bottom: 18mm; }
+.cover-main { border-left: 3pt solid #173D57; padding-left: 12pt; margin-bottom: 22mm; }
+.cover-main .course-code { font-size: 13pt; font-weight: 700; color: #173D57; margin: 0 0 6pt 0; text-align: left; }
+.cover-main .cover-title { font-size: 26pt; border: none; margin: 0 0 8pt 0; padding: 0; line-height: 1.15; }
+.cover-main .cover-subtitle { font-size: 14pt; color: #4A5B6B; margin: 0 0 8pt 0; text-align: left; }
+.cover-main .semester { font-size: 11.5pt; font-weight: 700; color: #173D57; margin: 0; text-align: left; }
+.declaration { margin-top: 12mm; }
+.declaration .decl-head { font-size: 12pt; font-weight: 700; color: #173D57; text-align: left; margin-bottom: 4pt; }
+.declaration .decl-text { font-size: 10.5pt; line-height: 1.4; margin-bottom: 8pt; }
+.decl-table th:nth-child(1), .decl-table td:nth-child(1) { width: 10%; text-align: center; }
+.decl-table th:nth-child(2), .decl-table td:nth-child(2) { width: 38%; }
+.decl-table th:nth-child(3), .decl-table td:nth-child(3) { width: 26%; }
+.decl-table th:nth-child(4), .decl-table td:nth-child(4) { width: 26%; }
+.contents { margin-bottom: 14pt; }
+.contents a {
+  display: flex; justify-content: space-between; gap: 8pt;
+  margin: 0 0 4pt 0; font-size: 11.5pt; line-height: 1.3;
+  color: #202A34; text-decoration: none;
+}
+.contents a span:first-child { flex: 1; border-bottom: 1pt dotted #BBC7D2; }
+.contents a.sub { padding-left: 14pt; font-size: 11pt; }
+.contents a span:last-child { min-width: 18pt; text-align: right; }
+.references p { text-align: left; padding-left: 20pt; text-indent: -20pt; line-height: 1.5; margin-bottom: 9pt; font-size: 11.5pt; }
+.references a { color: #173D57; text-decoration: none; overflow-wrap: anywhere; }
+@media print { html, body { background: #ffffff; } .sheet { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+  <section class="sheet cover" id="cover"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content">
+<div class="cover">
+  <div class="cover-top">
+    <p class="uni">SEGi UNIVERSITY</p>
+    <p class="faculty">FACULTY OF ENGINEERING, BUILT ENVIRONMENT, AND INFORMATION TECHNOLOGY (FOEBEIT)</p>
+    <p class="programme">BACHELOR IN COMPUTER SCIENCE - ODL</p>
+  </div>
+  <div class="cover-main">
+    <p class="course-code">BCL1333 SYSTEM FUNDAMENTALS</p>
+    <h1 class="cover-title">Continuous Assessment 40% (Assignment)</h1>
+    <p class="cover-subtitle">Parallel Computing, Virtualization, and System Level Error Handling</p>
+    <p class="semester">SEMESTER SEPTEMBER–DECEMBER 2026</p>
+  </div>
+  <div class="declaration">
+    <p class="decl-head">Declaration</p>
+    <p class="decl-text">I confirm that I have read and shall comply with all the terms and conditions of assessment plagiarism policy. I declare that this assignment report is free from all forms of plagiarism and for all intents and purposes is my own properly derived work.</p>
+    <table class="decl-table">
+      <thead>
+        <tr><th>No</th><th>Student Full Name</th><th>Student ID</th><th>Signature</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Chan Jing Yi</td><td>SUOL2500321</td><td>Chan Jing Yi</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span></span></footer></section><section class="sheet contents" id="contents"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content">
+<h1>Table of Contents</h1>
+<div class="contents">
+  <a href="#page-1"><span>1. Task 1: Parallel Computing and Multicore Systems</span><span>1</span></a>
+  <a class="sub" href="#page-1"><span>1.1 Investigation and Explanation</span><span>1</span></a>
+  <a class="sub" href="#page-1"><span>1.2 Application Design</span><span>1</span></a>
+  <a class="sub" href="#page-2"><span>1.3 Performance Analysis</span><span>2</span></a>
+  <a class="sub" href="#page-2"><span>1.4 Limitations and Recommendations</span><span>2</span></a>
+  <a href="#page-3"><span>2. Task 2: Virtualization and System Performance</span><span>3</span></a>
+  <a class="sub" href="#page-3"><span>2.1 Virtualization Proposal</span><span>3</span></a>
+  <a class="sub" href="#page-3"><span>2.2 Benefits and Limitations</span><span>3</span></a>
+  <a class="sub" href="#page-4"><span>2.3 System Performance Analysis</span><span>4</span></a>
+  <a class="sub" href="#page-4"><span>2.4 Final Recommendation</span><span>4</span></a>
+  <a href="#page-5"><span>3. Task 3: System Level Programming: Error Handling and Debugging</span><span>5</span></a>
+  <a class="sub" href="#page-5"><span>3.1 Program Development and Debugging</span><span>5</span></a>
+  <a class="sub" href="#page-6"><span>3.2 Error Handling Design</span><span>6</span></a>
+  <a class="sub" href="#page-6"><span>3.3 Testing and Debugging</span><span>6</span></a>
+  <a class="sub" href="#page-7"><span>3.4 Evidence and Debugging Reflection</span><span>7</span></a>
+  <a href="#page-8"><span>References</span><span>8</span></a>
+</div>
+<h1>List of Figures</h1>
+<div class="contents">
+  <a href="#page-1"><span>Figure 1. Sequential versus parallel image processing across a quad core architecture</span><span>1</span></a>
+  <a href="#page-3"><span>Figure 2. Proposed Type 2 virtualization architecture for the university computer laboratory</span><span>3</span></a>
+  <a href="#page-7"><span>Figure 3. Terminal execution screenshot of IntegerDivisionApp across all five test cases</span><span>7</span></a>
+</div>
+<h1>List of Tables</h1>
+<div class="contents">
+  <a href="#page-2"><span>Table 1. Hypothetical performance comparison between sequential and parallel image processing (4 cores)</span><span>2</span></a>
+  <a href="#page-4"><span>Table 2. Theoretical comparison of virtual machine resource allocation scenarios</span><span>4</span></a>
+  <a href="#page-6"><span>Table 3. Test cases and execution results for IntegerDivisionApp</span><span>6</span></a>
+</div>
+</div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>i</span></footer></section><section class="sheet main" id="page-1"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>1. Task 1: Parallel Computing and Multicore Systems</h1>
+<h2>1.1 Investigation and Explanation</h2>
+<p>Sequential processing executes instructions one after another on a single processing unit, where each image in a batch must finish its transformation pipeline before the next image begins. Parallel computing divides that workload across multiple processing units so that independent operations execute simultaneously, reducing total wall clock time for large collections (IBM, 2024a). Multicore processors provide the physical hardware foundation for this model by integrating two or more independent execution cores onto a single silicon die, allowing each core to fetch, decode, and execute its own instruction stream while sharing higher levels of integrated cache and main memory pathways (Hennessy and Patterson, 2019).</p>
+<p>In an image processing application, sequential execution processes image $I_1$ through $I_n$ along a single timeline, leaving additional processor cores idle. Parallel execution on a multicore processor distributes disjoint subsets of images across available cores concurrently, which directly addresses the throughput bottleneck as batch size grows. Figure 1 illustrates the structural difference between sequential and parallel execution for a batch of four images across a quad core processor.</p>
+<div class="mermaid">flowchart LR
+    subgraph Sequential[&quot;Sequential (1 Core)&quot;]
+        direction LR
+        S1[&quot;Image 1&quot;] --&gt; S2[&quot;Image 2&quot;] --&gt; S3[&quot;Image 3&quot;] --&gt; S4[&quot;Image 4&quot;]
+    end
+    subgraph Parallel[&quot;Parallel (4 Cores)&quot;]
+        direction TB
+        D[&quot;Image Batch Dispatcher&quot;] --&gt; P1[&quot;Core 1: Image 1&quot;]
+        D --&gt; P2[&quot;Core 2: Image 2&quot;]
+        D --&gt; P3[&quot;Core 3: Image 3&quot;]
+        D --&gt; P4[&quot;Core 4: Image 4&quot;]
+        P1 --&gt; M[&quot;Result Aggregator&quot;]
+        P2 --&gt; M
+        P3 --&gt; M
+        P4 --&gt; M
+    end</div>
+
+<p class="caption">Figure 1. Sequential versus parallel image processing across a quad core architecture.</p>
+
+<h2>1.2 Application Design</h2>
+<p>Data parallelism provides the strongest architectural fit for batch image processing because the same filtering, resizing, or colour conversion operations repeat across independent image files (IBM, 2024a). Under a thread pool architecture sized to the number of physical CPU cores, a coordinator thread places input image paths into a thread safe work queue. Each worker thread, scheduled by the operating system onto a distinct physical core, dequeues an image, decodes its pixel buffer in thread local memory, applies the required transformations, and writes the processed output directly to disk or a designated output buffer.</p>
+<p>Dividing the workload at the granularity of individual images avoids fine grained locking between threads, because each image is independent of the others. Where an individual image is exceptionally large, tile based partitioning can split a single frame into horizontal strips processed by separate cores, though per image distribution remains simpler and avoids boundary pixel synchronization for standard batches. After all worker threads complete their assigned tasks, the coordinator joins the threads, aggregates completion statuses, logs any failed files, and compiles a single summary manifest for the application.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>1</span></footer></section><section class="sheet main" id="page-2"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>1.3 Performance Analysis</h2>
+<p>To evaluate scalability before committing engineering effort, Table 1 presents a hypothetical performance comparison between sequential and parallel execution on a quad core processor ($N = 4$). The model assumes each image requires 100 ms of pure computation, a fixed sequential initialization and result aggregation overhead of 50 ms per batch ($T_{\text{serial}} = 50\text{ ms}$), and a modest thread scheduling and I/O contention overhead of 5% on the parallel portion. Under these assumptions, sequential time is $T_s = 50 + 100k\text{ ms}$ for $k$ images, whereas parallel time is $T_p = 50 + \frac{100k}{4} \times 1.05\text{ ms}$, with speedup $S = \frac{T_s}{T_p}$.</p>
+<p class="caption">Table 1. Hypothetical performance comparison between sequential and parallel image processing (4 cores).</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Workload Size (Images)</th>
+<th style="text-align: left;">Sequential Time (ms)</th>
+<th style="text-align: left;">Parallel Time (ms)</th>
+<th style="text-align: left;">Speedup ($S$)</th>
+<th style="text-align: left;">Parallel Efficiency ($S / 4$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">10 images</td>
+<td style="text-align: left;">1,050</td>
+<td style="text-align: left;">312.5</td>
+<td style="text-align: left;">3.36x</td>
+<td style="text-align: left;">84.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">100 images</td>
+<td style="text-align: left;">10,050</td>
+<td style="text-align: left;">2,675.0</td>
+<td style="text-align: left;">3.76x</td>
+<td style="text-align: left;">94.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">1,000 images</td>
+<td style="text-align: left;">100,050</td>
+<td style="text-align: left;">26,300.0</td>
+<td style="text-align: left;">3.80x</td>
+<td style="text-align: left;">95.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Performance improvement does not remain constant across all workload sizes; instead, speedup increases with batch size and asymptotically approaches a ceiling below 4.00x. At 10 images, the fixed 50 ms startup and aggregation cost represents 16% of total parallel runtime, depressing speedup to 3.36x. At 1,000 images, that serial fraction becomes negligible relative to the parallel workload, lifting efficiency to 95.1%, yet the 5% synchronization and I/O contention penalty still prevents ideal linear scaling.</p>
+<h2>1.4 Limitations and Recommendations</h2>
+<p>Amdahl's Law establishes that the sequential fraction of a program caps maximum achievable speedup regardless of how many cores are added (Amdahl, 1967). In an image processing pipeline, reading large files from a single mechanical or saturated SSD, decoding metadata serially, and writing outputs back to shared storage form a serial I/O bottleneck that restricts scaling once CPU cores outpace disk bandwidth. Cache coherence traffic and memory bus contention present a second limitation: when multiple cores simultaneously stream large pixel buffers through shared L3 cache and main memory, bus saturation stalls execution units and erodes per core throughput (Hennessy and Patterson, 2019).</p>
+<p>Despite these constraints, the company should adopt parallel processing for its image processing application. Batch image workloads exhibit high data parallelism with minimal inter task dependencies, allowing a straightforward thread pool implementation to achieve more than threefold throughput gains on standard quad core hardware. Pairing parallel worker threads with asynchronous buffered I/O will further protect against storage bottlenecks as image volumes grow.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>2</span></footer></section><section class="sheet main" id="page-3"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>2. Task 2: Virtualization and System Performance</h1>
+<h2>2.1 Virtualization Proposal</h2>
+<p>To eliminate software conflicts across multiple programming subjects, the university computer laboratory should deploy a Type 2 hosted virtualization setup on each lab workstation, using a stable host operating system such as Ubuntu Linux or Windows 11 paired with a hosted hypervisor such as Oracle VirtualBox or VMware Workstation. In this architecture, the host operating system manages physical hardware drivers, networking, and workstation peripherals, while the hypervisor runs as a software layer that abstracts physical CPU cores, RAM, and storage into isolated virtual hardware profiles (IBM, 2024b). Each subject receives its own preconfigured virtual machine containing a dedicated guest operating system, compiler toolchain, database engine, and library versions tailored to that module. Figure 2 illustrates the layered relationship between physical hardware, host OS, hypervisor, and subject specific virtual machines.</p>
+<div class="mermaid">flowchart TB
+    subgraph VMs[&quot;Isolated Subject Virtual Machines&quot;]
+        direction LR
+        VM1[&quot;VM 1: Java &amp; Web Lab&lt;br/&gt;Guest OS: Ubuntu 24.04&quot;]
+        VM2[&quot;VM 2: Systems &amp; C Lab&lt;br/&gt;Guest OS: Debian 12&quot;]
+        VM3[&quot;VM 3: Database Lab&lt;br/&gt;Guest OS: Windows / Linux&quot;]
+    end
+    H[&quot;Type 2 Hypervisor (VirtualBox / VMware Workstation)&quot;]
+    Host[&quot;Host Operating System (Lab Workstation OS)&quot;]
+    HW[&quot;Physical Hardware (CPU, RAM, NVMe SSD, NIC)&quot;]
+    VM1 --&gt; H
+    VM2 --&gt; H
+    VM3 --&gt; H
+    H --&gt; Host
+    Host --&gt; HW</div>
+
+<p class="caption">Figure 2. Proposed Type 2 virtualization architecture for the university computer laboratory.</p>
+
+<h2>2.2 Benefits and Limitations</h2>
+<p>Software isolation is the primary operational advantage of virtualization in a shared laboratory. Because each guest OS operates within an encapsulated virtual disk and memory space, conflicting runtimes such as incompatible Python, Java, or C++ library versions remain strictly separated across modules (IBM, 2024c). Resource sharing allows a single physical workstation to host multiple course environments without repartitioning drives, while snapshot and golden image cloning let technicians reset a corrupted student environment to a clean baseline in seconds.</p>
+<p>Virtualization also introduces measurable limitations. Every guest OS consumes dedicated RAM and storage, and translating instructions through a Type 2 hypervisor and host OS adds CPU and disk I/O overhead compared with native execution (IBM, 2024b). Hardware requirements therefore rise: workstations require hardware assisted virtualization extensions such as Intel VT-x or AMD-V, at least 16 GB of RAM, and fast NVMe solid state storage to prevent noticeable lag during compilation or debugging sessions.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>3</span></footer></section><section class="sheet main" id="page-4"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>2.3 System Performance Analysis</h2>
+<p>Allocating virtual CPU (vCPU) cores, memory, and storage directly governs responsiveness inside a guest VM. Overcommitting vCPUs beyond physical core availability causes hypervisor scheduling contention, whereas underallocating RAM forces both the guest OS and host OS to swap memory pages to disk, severely degrading build and IDE performance. Table 2 presents a theoretical analysis comparing three VM resource allocation scenarios on a lab workstation equipped with an 8 core CPU, 16 GB RAM, and a 512 GB NVMe SSD.</p>
+<p class="caption">Table 2. Theoretical comparison of virtual machine resource allocation scenarios.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Scenario</th>
+<th style="text-align: left;">Resource Configuration</th>
+<th style="text-align: left;">Expected Performance</th>
+<th style="text-align: left;">Possible Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Low Allocation (Minimal)</td>
+<td style="text-align: left;">1 vCPU, 2 GB RAM, 20 GB dynamic virtual disk</td>
+<td style="text-align: left;">Slow boot and heavy UI lag; compilation and IDE indexing stall frequently due to paging</td>
+<td style="text-align: left;">Severe memory thrashing when running modern IDEs; dynamic disk fragmentation reduces write speed</td>
+</tr>
+<tr>
+<td style="text-align: left;">Balanced Allocation (Recommended)</td>
+<td style="text-align: left;">4 vCPUs, 8 GB RAM, 40 GB fixed size virtual disk</td>
+<td style="text-align: left;">Smooth desktop responsiveness, fast compilation, and stable execution while leaving 8 GB RAM for host OS</td>
+<td style="text-align: left;">Running two heavy VMs simultaneously on one workstation will exhaust host memory</td>
+</tr>
+<tr>
+<td style="text-align: left;">High Allocation (Aggressive)</td>
+<td style="text-align: left;">6 vCPUs, 12 GB RAM, 60 GB fixed size virtual disk</td>
+<td style="text-align: left;">Near native single VM compute speed for intensive builds or local database workloads</td>
+<td style="text-align: left;">Leaves only 4 GB RAM for host OS, risking host swapping, thermal throttling, and background stalls</td>
+</tr>
+</tbody>
+</table>
+<p>Based on this theoretical analysis, the balanced configuration of 4 vCPUs, 8 GB RAM, and a 40 GB fixed size virtual disk is recommended for the university laboratory. It provides sufficient memory and parallel build capacity for modern IDEs such as IntelliJ IDEA while preserving adequate host OS headroom for background management agents and display rendering. Using a fixed size virtual disk rather than a dynamically expanding image also eliminates allocation pauses during student lab sessions.</p>
+<h2>2.4 Final Recommendation</h2>
+<p>The university should adopt virtualization for its computer laboratories. Although virtualization increases baseline RAM and storage requirements and introduces minor hypervisor overhead, the elimination of cross subject software conflicts, rapid golden image deployment, and instant snapshot recovery substantially reduce laboratory maintenance costs. Students gain consistent, reproducible environments across every workstation, directly supporting reliable practical coursework across multiple programming subjects.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>4</span></footer></section><section class="sheet main" id="page-5"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>3. Task 3: System Level Programming: Error Handling and Debugging</h1>
+<h2>3.1 Program Development and Debugging</h2>
+<p>A Java console application, <code>IntegerDivisionApp</code>, was developed in IntelliJ IDEA to accept two integers from standard input and compute the integer quotient, remainder, and exact floating point result. During initial development, a common starter code syntax error was identified where the <code>Scanner</code> declaration omitted the <code>new</code> keyword and closing semicolon (<code>Scanner scanner = Scanner(System.in)</code>), alongside an unclosed <code>try</code> block brace. Correcting the instantiation to <code>Scanner scanner = new Scanner(System.in);</code> and balancing block delimiters resolved the compile time syntax errors before execution.</p>
+<pre><code class="language-java">import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class IntegerDivisionApp {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean continueRunning = true;
+
+        System.out.println(&quot;=== College Integer Division Utility ===&quot;);
+
+        while (continueRunning) {
+            try {
+                System.out.print(&quot;Enter the dividend (integer): &quot;);
+                int dividend = scanner.nextInt();
+
+                System.out.print(&quot;Enter the divisor (integer): &quot;);
+                int divisor = scanner.nextInt();
+
+                if (divisor == 0) {
+                    System.out.println(&quot;Error: Division by zero is undefined. Please enter a non-zero divisor.&quot;);
+                } else {
+                    int quotient = dividend / divisor;
+                    int remainder = dividend % divisor;
+                    double exactResult = (double) dividend / divisor;
+
+                    System.out.printf(&quot;Result: %d / %d = %d (remainder %d), exact value = %.4f%n&quot;,
+                            dividend, divisor, quotient, remainder, exactResult);
+                }
+            } catch (InputMismatchException ex) {
+                System.out.println(&quot;Error: Invalid input detected. Please enter valid whole integers only.&quot;);
+                scanner.nextLine();
+            } catch (ArithmeticException ex) {
+                System.out.println(&quot;Error: Arithmetic failure occurred (&quot; + ex.getMessage() + &quot;).&quot;);
+            }
+
+            System.out.print(&quot;Do you want to perform another division? (y/n): &quot;);
+            String choice = scanner.next().trim().toLowerCase();
+            if (!choice.equals(&quot;y&quot;) &amp;&amp; !choice.equals(&quot;yes&quot;)) {
+                continueRunning = false;
+            }
+        }
+
+        System.out.println(&quot;Program terminated cleanly. Goodbye.&quot;);
+        scanner.close();
+    }
+}
+</code></pre></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>5</span></footer></section><section class="sheet main" id="page-6"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>3.2 Error Handling Design</h2>
+<p>Defensive validation and structured exception handling work together to prevent unexpected termination. An explicit conditional check (<code>if (divisor == 0)</code>) intercepts zero divisors before division executes, printing a meaningful diagnostic message to the user, while a <code>catch (ArithmeticException ex)</code> block remains as a secondary safeguard (Oracle, 2024a). Non integer inputs such as alphabetic characters or decimal strings cause <code>Scanner.nextInt()</code> to throw <code>InputMismatchException</code>, which is caught to display a clear error prompt and clear the offending token from the input stream (Oracle, 2024b; Oracle, 2024c). Valid integer inputs bypass both error paths and report the quotient, remainder, and four decimal place floating point result.</p>
+<h2>3.3 Testing and Debugging</h2>
+<p>Five test cases were designed and executed against the compiled program to verify normal execution, division by zero, invalid non integer input, negative boundary values, and zero dividend handling. Table 3 summarizes the inputs, expected outputs, actual outputs, and verification results.</p>
+<p class="caption">Table 3. Test cases and execution results for IntegerDivisionApp.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Test ID</th>
+<th style="text-align: left;">Scenario</th>
+<th style="text-align: left;">Input (<code>dividend</code>, <code>divisor</code>)</th>
+<th style="text-align: left;">Expected Output</th>
+<th style="text-align: left;">Actual Output</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">TC1</td>
+<td style="text-align: left;">Normal valid input</td>
+<td style="text-align: left;"><code>20</code>, <code>4</code></td>
+<td style="text-align: left;">Quotient <code>5</code>, remainder <code>0</code>, exact <code>5.0000</code></td>
+<td style="text-align: left;"><code>Result: 20 / 4 = 5 (remainder 0), exact value = 5.0000</code></td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC2</td>
+<td style="text-align: left;">Division by zero</td>
+<td style="text-align: left;"><code>15</code>, <code>0</code></td>
+<td style="text-align: left;">Meaningful zero divisor error message without crash</td>
+<td style="text-align: left;"><code>Error: Division by zero is undefined. Please enter a non-zero divisor.</code></td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC3</td>
+<td style="text-align: left;">Invalid text input</td>
+<td style="text-align: left;"><code>abc</code></td>
+<td style="text-align: left;">Meaningful invalid integer error message and recovery</td>
+<td style="text-align: left;"><code>Error: Invalid input detected. Please enter valid whole integers only.</code></td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC4</td>
+<td style="text-align: left;">Negative boundary input</td>
+<td style="text-align: left;"><code>-17</code>, <code>5</code></td>
+<td style="text-align: left;">Quotient <code>-3</code>, remainder <code>-2</code>, exact <code>-3.4000</code></td>
+<td style="text-align: left;"><code>Result: -17 / 5 = -3 (remainder -2), exact value = -3.4000</code></td>
+<td style="text-align: left;">Pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">TC5</td>
+<td style="text-align: left;">Zero dividend boundary</td>
+<td style="text-align: left;"><code>0</code>, <code>7</code></td>
+<td style="text-align: left;">Quotient <code>0</code>, remainder <code>0</code>, exact <code>0.0000</code></td>
+<td style="text-align: left;"><code>Result: 0 / 7 = 0 (remainder 0), exact value = 0.0000</code></td>
+<td style="text-align: left;">Pass</td>
+</tr>
+</tbody>
+</table></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>6</span></footer></section><section class="sheet main" id="page-7"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>3.4 Evidence and Debugging Reflection</h2>
+<p>Figure 3 shows the compiled program executing all five test cases cleanly in the terminal without unhandled exceptions. During testing of TC3, an infinite loop bug was initially observed when <code>InputMismatchException</code> was caught: <code>Scanner.nextInt()</code> leaves the invalid token <code>"abc"</code> inside the input buffer when it throws an exception, causing subsequent loop iterations to reread the same invalid token repeatedly (Oracle, 2024b). Adding <code>scanner.nextLine();</code> inside the <code>catch (InputMismatchException ex)</code> block flushed the malformed token from the buffer, allowing the continuation prompt and subsequent iterations to execute cleanly.</p>
+<div class="terminal-shot"><div class="terminal-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="terminal-title">bash — IntegerDivisionApp Execution (OpenJDK 25.0.1)</span></div><pre class="terminal-body">$ javac IntegerDivisionApp.java
+$ java IntegerDivisionApp
+=== College Integer Division Utility ===
+Enter the dividend (integer): Enter the divisor (integer): Result: 20 / 4 = 5 (remainder 0), exact value = 5.0000
+Do you want to perform another division? (y/n): Enter the dividend (integer): Enter the divisor (integer): Error: Division by zero is undefined. Please enter a non-zero divisor.
+Do you want to perform another division? (y/n): Enter the dividend (integer): Error: Invalid input detected. Please enter valid whole integers only.
+Do you want to perform another division? (y/n): Enter the dividend (integer): Enter the divisor (integer): Result: -17 / 5 = -3 (remainder -2), exact value = -3.4000
+Do you want to perform another division? (y/n): Enter the dividend (integer): Enter the divisor (integer): Result: 0 / 7 = 0 (remainder 0), exact value = 0.0000
+Do you want to perform another division? (y/n): Program terminated cleanly. Goodbye.</pre></div>
+
+<p class="caption">Figure 3. Terminal execution screenshot of IntegerDivisionApp across all five test cases.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>7</span></footer></section><section class="sheet main" id="page-8"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>References</h1><div class="references"><p>Amdahl, G.M. (1967) ‘Validity of the single processor approach to achieving large scale computing capabilities’, <em>AFIPS Conference Proceedings</em>, 30, pp. 483–485.</p><p>Hennessy, J.L. and Patterson, D.A. (2019) <em>Computer Architecture: A Quantitative Approach</em>. 6th edn. Cambridge, MA: Morgan Kaufmann.</p><p>IBM (2024a) <em>What is parallel computing?</em>. Available at: <a href="https://www.ibm.com/think/topics/parallel-computing">https://www.ibm.com/think/topics/parallel-computing</a> (Accessed: 2 December 2026).</p><p>IBM (2024b) <em>What is a hypervisor?</em>. Available at: <a href="https://www.ibm.com/think/topics/hypervisors">https://www.ibm.com/think/topics/hypervisors</a> (Accessed: 2 December 2026).</p><p>IBM (2024c) <em>What is virtualization?</em>. Available at: <a href="https://www.ibm.com/think/topics/virtualization">https://www.ibm.com/think/topics/virtualization</a> (Accessed: 2 December 2026).</p><p>Oracle (2024a) <em>Class ArithmeticException (Java SE 21)</em>. Available at: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ArithmeticException.html">https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ArithmeticException.html</a> (Accessed: 2 December 2026).</p><p>Oracle (2024b) <em>Class InputMismatchException (Java SE 21)</em>. Available at: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/InputMismatchException.html">https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/InputMismatchException.html</a> (Accessed: 2 December 2026).</p><p>Oracle (2024c) <em>Class Scanner (Java SE 21)</em>. Available at: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Scanner.html">https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Scanner.html</a> (Accessed: 2 December 2026).</p></div></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>8</span></footer></section>
+  
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs';
+try {
+  mermaid.initialize({
+    startOnLoad: false,
+    securityLevel: 'loose',
+    theme: 'neutral',
+    fontFamily: 'Calibri, Arial, sans-serif',
+    themeVariables: { fontSize: '14px' }
+  });
+  await mermaid.run({ querySelector: '.mermaid' });
+  if (window.MathJax && window.MathJax.startup) {
+    await window.MathJax.startup.promise;
+  }
+  await document.fonts.ready;
+  window.reportReady = true;
+} catch (err) {
+  window.reportError = String(err);
+}
+</script>
+
+</body>
+</html>
