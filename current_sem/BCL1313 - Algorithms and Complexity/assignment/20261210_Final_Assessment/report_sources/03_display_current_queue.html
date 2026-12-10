@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><style>
+        *{box-sizing:border-box}
+        body{margin:0;padding:16px;background:#ffffff}
+        .term{width:930px;border:1px solid #bbc7d2;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(23,61,87,0.08)}
+        .bar{background:#173d57;color:#ffffff;padding:9px 16px;font:600 13.5px Arial,sans-serif;letter-spacing:0.2px}
+        pre{margin:0;padding:14px 16px;font:13px/1.42 "Menlo","Courier New",monospace;color:#1a202c;background:#f7f9fc;white-space:pre}
+        </style><div class="term"><div class="bar">Clinic Queue System | Displaying Current Priority &amp; Normal Queues</div><pre>============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 2 | Normal: 2 | Served: 0
+------------------------------------------------------------
+  Select an option (1-4): 3
+
+========================================================================================
+                         CURRENT CLINIC WAITING LIST STATUS
+========================================================================================
+
+  [PRIORITY QUEUE] Senior Citizens (Age &gt;= 60) &amp; Pregnant Women (Waiting: 2)
+  ------------------------------------------------------------------------------------
+  Pos  Ticket  Patient Name        Age  Gender   Service Type          Priority Status
+  ------------------------------------------------------------------------------------
+  1    P001    Ahmad Salleh        68   Male     Specialist Referral   Senior Citizen (60+)
+  2    P002    Siti Farah          28   Female   General Consultation  Pregnant Patient
+  ------------------------------------------------------------------------------------
+
+  [NORMAL QUEUE]   Standard Patients (FIFO) (Waiting: 2)
+  ------------------------------------------------------------------------------------
+  Pos  Ticket  Patient Name        Age  Gender   Service Type          Priority Status
+  ------------------------------------------------------------------------------------
+  1    N001    Daniel Tan          29   Male     General Consultation  Standard
+  2    N002    Nurul Aina          34   Female   Pharmacy &amp; Lab        Standard
+  ------------------------------------------------------------------------------------
+
+  Summary: Priority Waiting = 2 | Normal Waiting = 2 | Total Waiting = 4 | Total Served = 0
+  Next to be Served: [P001] Ahmad Salleh (Specialist Referral - Senior Citizen (60+))
+========================================================================================</pre></div>

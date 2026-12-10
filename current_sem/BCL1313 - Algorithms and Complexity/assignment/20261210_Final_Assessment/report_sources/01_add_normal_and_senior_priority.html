@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><style>
+        *{box-sizing:border-box}
+        body{margin:0;padding:16px;background:#ffffff}
+        .term{width:930px;border:1px solid #bbc7d2;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(23,61,87,0.08)}
+        .bar{background:#173d57;color:#ffffff;padding:9px 16px;font:600 13.5px Arial,sans-serif;letter-spacing:0.2px}
+        pre{margin:0;padding:14px 16px;font:13px/1.42 "Menlo","Courier New",monospace;color:#1a202c;background:#f7f9fc;white-space:pre}
+        </style><div class="term"><div class="bar">Clinic Queue System | Adding Normal Patient (N001) &amp; Senior Citizen Priority Patient (P001)</div><pre>============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 0 | Normal: 0 | Served: 0
+------------------------------------------------------------
+  Select an option (1-4): 1
+
+--- Register New Patient ---
+  Enter Patient Name: Daniel Tan
+  Enter Patient Age (0-120): 29
+  Enter Gender (M = Male, F = Female, O = Other): M
+  Select Service Type:
+    1. General Consultation
+    2. Specialist Referral
+    3. Pharmacy &amp; Lab
+    4. Vaccination &amp; Checkup
+  Enter service option (1-4): 1
+
+  [Success] Patient added to the NORMAL queue.
+            Ticket ID : N001
+            Name      : Daniel Tan
+            Age/Gender: 29 / Male
+            Service   : General Consultation
+            Status    : Standard
+
+============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 0 | Normal: 1 | Served: 0
+------------------------------------------------------------
+  Select an option (1-4): 1
+
+--- Register New Patient ---
+  Enter Patient Name: Ahmad Salleh
+  Enter Patient Age (0-120): 68
+  Enter Gender (M = Male, F = Female, O = Other): M
+  Select Service Type:
+    1. General Consultation
+    2. Specialist Referral
+    3. Pharmacy &amp; Lab
+    4. Vaccination &amp; Checkup
+  Enter service option (1-4): 2
+
+  [Success] Patient added to the PRIORITY queue.
+            Ticket ID : P001
+            Name      : Ahmad Salleh
+            Age/Gender: 68 / Male
+            Service   : Specialist Referral
+            Status    : Senior Citizen (60+)</pre></div>

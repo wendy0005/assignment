@@ -1,0 +1,67 @@
+<!doctype html><meta charset="utf-8"><style>
+        *{box-sizing:border-box}
+        body{margin:0;padding:16px;background:#ffffff}
+        .term{width:930px;border:1px solid #bbc7d2;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(23,61,87,0.08)}
+        .bar{background:#173d57;color:#ffffff;padding:9px 16px;font:600 13.5px Arial,sans-serif;letter-spacing:0.2px}
+        pre{margin:0;padding:14px 16px;font:13px/1.42 "Menlo","Courier New",monospace;color:#1a202c;background:#f7f9fc;white-space:pre}
+        </style><div class="term"><div class="bar">Clinic Queue System | Adding Pregnant Priority Patient (P002) &amp; Normal Patient (N002)</div><pre>============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 1 | Normal: 1 | Served: 0
+------------------------------------------------------------
+  Select an option (1-4): 1
+
+--- Register New Patient ---
+  Enter Patient Name: Siti Farah
+  Enter Patient Age (0-120): 28
+  Enter Gender (M = Male, F = Female, O = Other): F
+  Is the patient pregnant? (Y/N): Y
+  Select Service Type:
+    1. General Consultation
+    2. Specialist Referral
+    3. Pharmacy &amp; Lab
+    4. Vaccination &amp; Checkup
+  Enter service option (1-4): 1
+
+  [Success] Patient added to the PRIORITY queue.
+            Ticket ID : P002
+            Name      : Siti Farah
+            Age/Gender: 28 / Female
+            Service   : General Consultation
+            Status    : Pregnant Patient
+
+============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 2 | Normal: 1 | Served: 0
+------------------------------------------------------------
+  Select an option (1-4): 1
+
+--- Register New Patient ---
+  Enter Patient Name: Nurul Aina
+  Enter Patient Age (0-120): 34
+  Enter Gender (M = Male, F = Female, O = Other): F
+  Is the patient pregnant? (Y/N): N
+  Select Service Type:
+    1. General Consultation
+    2. Specialist Referral
+    3. Pharmacy &amp; Lab
+    4. Vaccination &amp; Checkup
+  Enter service option (1-4): 3
+
+  [Success] Patient added to the NORMAL queue.
+            Ticket ID : N002
+            Name      : Nurul Aina
+            Age/Gender: 34 / Female
+            Service   : Pharmacy &amp; Lab
+            Status    : Standard</pre></div>

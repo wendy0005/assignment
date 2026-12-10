@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><style>
+        *{box-sizing:border-box}
+        body{margin:0;padding:16px;background:#ffffff}
+        .term{width:930px;border:1px solid #bbc7d2;border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(23,61,87,0.08)}
+        .bar{background:#173d57;color:#ffffff;padding:9px 16px;font:600 13.5px Arial,sans-serif;letter-spacing:0.2px}
+        pre{margin:0;padding:14px 16px;font:13px/1.42 "Menlo","Courier New",monospace;color:#1a202c;background:#f7f9fc;white-space:pre}
+        </style><div class="term"><div class="bar">Clinic Queue System | Remaining Queue, Empty Queue Notice, Input Validation &amp; Exit</div><pre>============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 0 | Normal: 1 | Served: 3
+------------------------------------------------------------
+  Select an option (1-4): 3
+
+========================================================================================
+                         CURRENT CLINIC WAITING LIST STATUS
+========================================================================================
+
+  [PRIORITY QUEUE] Senior Citizens (Age &gt;= 60) &amp; Pregnant Women (Waiting: 0)
+  ------------------------------------------------------------------------------------
+  [ No patients currently waiting in this queue ]
+  ------------------------------------------------------------------------------------
+
+  [NORMAL QUEUE]   Standard Patients (FIFO) (Waiting: 1)
+  ------------------------------------------------------------------------------------
+  Pos  Ticket  Patient Name        Age  Gender   Service Type          Priority Status
+  ------------------------------------------------------------------------------------
+  1    N002    Nurul Aina          34   Female   Pharmacy &amp; Lab        Standard
+  ------------------------------------------------------------------------------------
+
+  Summary: Priority Waiting = 0 | Normal Waiting = 1 | Total Waiting = 1 | Total Served = 3
+  Next to be Served: [N002] Nurul Aina (Pharmacy &amp; Lab - Standard)
+========================================================================================
+
+============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 0 | Normal: 1 | Served: 3
+------------------------------------------------------------
+  Select an option (1-4): 2
+
+--- Serve Next Patient ---
+  [Now Serving] Ticket N002 - Nurul Aina
+                Queue Tier : NORMAL QUEUE
+                Age/Gender : 34 / Female
+                Service    : Pharmacy &amp; Lab
+                Category   : Standard
+
+============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 0 | Normal: 0 | Served: 4
+------------------------------------------------------------
+  Select an option (1-4): 2
+
+--- Serve Next Patient ---
+  [Notice] Both Priority and Normal queues are empty. No patients waiting to be served.
+
+============================================================
+        CLINIC WAITING LIST - CUSTOMER QUEUE SYSTEM
+============================================================
+  1. Add New Customer (Register Patient)
+  2. Serve Next Customer
+  3. Display Current Queue
+  4. Exit
+------------------------------------------------------------
+  Waiting Now -&gt; Priority: 0 | Normal: 0 | Served: 4
+------------------------------------------------------------
+  Select an option (1-4): 9
+  [Error] Invalid input. Please enter a whole number between 1 and 4.
+  Select an option (1-4): abc
+  [Error] Invalid input. Please enter a whole number between 1 and 4.
+  Select an option (1-4): 4
+
+============================================================
+                     SESSION SUMMARY
+============================================================
+  Priority Patients Served : 2
+  Normal Patients Served   : 2
+  Total Patients Served    : 4
+  Patients Still Waiting   : 0
+------------------------------------------------------------
+  Thank you for using the Clinic Waiting List Queue System.
+============================================================</pre></div>
