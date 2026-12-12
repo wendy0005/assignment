@@ -219,12 +219,11 @@ p {
 }
 code {
   font-family: "Menlo", "Courier New", monospace;
-  font-size: 9.5pt;
-  background: #f7f9fc;
-  border: 1px solid #e1e8ef;
-  border-radius: 3px;
-  padding: 1px 4px;
-  color: #173d57;
+  font-size: 9.8pt;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #202a34;
 }
 .math {
   font-family: Georgia, "Times New Roman", serif;

@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>20261212_ChanJingYi_SUOL2500321_Test</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #202a34;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+.cover-page {
+  page-break-after: always;
+  padding-top: 28mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 245mm;
+}
+.cover-accent {
+  width: 64px;
+  height: 5px;
+  background: #173d57;
+  margin-bottom: 18px;
+}
+.cover-label {
+  margin: 0 0 10px 0;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #173d57;
+}
+.cover-title {
+  margin: 0 0 12px 0;
+  font-size: 34pt;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #173d57;
+  text-align: left;
+}
+.cover-subtitle {
+  margin: 0 0 34px 0;
+  font-size: 16.5pt;
+  font-weight: 400;
+  line-height: 1.38;
+  color: #3b4b59;
+  text-align: left;
+}
+.cover-block {
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  background: #f7f9fc;
+  border-left: 4px solid #173d57;
+  border-top: 1px solid #bbc7d2;
+  border-right: 1px solid #bbc7d2;
+  border-bottom: 1px solid #bbc7d2;
+}
+.block-heading {
+  margin: 0 0 8px 0;
+  font-size: 10pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #173d57;
+}
+.block-line {
+  margin: 3px 0;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: #202a34;
+}
+.section-break { page-break-before: always; }
+h2 {
+  margin: 0 0 12px 0;
+  padding-bottom: 5px;
+  font-size: 17pt;
+  font-weight: 700;
+  color: #173d57;
+  border-bottom: 1px solid #b8c7d3;
+  page-break-after: avoid;
+}
+h3 {
+  margin: 16px 0 7px 0;
+  font-size: 12.5pt;
+  font-weight: 700;
+  color: #173d57;
+  page-break-after: avoid;
+}
+h4 {
+  margin: 11px 0 4px 0;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #244b66;
+  page-break-after: avoid;
+}
+p {
+  margin: 0 0 9px 0;
+  text-align: justify;
+}
+ol, ul {
+  margin: 4px 0 10px 0;
+  padding-left: 20px;
+}
+li {
+  margin-bottom: 4px;
+}
+code {
+  font-family: "Menlo", "Courier New", monospace;
+  font-size: 9.6pt;
+  background: #f2f5f8;
+  border: 1px solid #dce4ec;
+  border-radius: 3px;
+  padding: 0.5px 3.5px;
+  color: #173d57;
+}
+.math {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.8pt;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 6px 0;
+  font-size: 9.4pt;
+  line-height: 1.35;
+  page-break-inside: avoid;
+}
+thead th {
+  background: #173d57;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid #173d57;
+}
+tbody td {
+  padding: 5px 8px;
+  border: 1px solid #bbc7d2;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+table th[style*="center"], table td[style*="center"] {
+  text-align: center;
+}
+.svg-fig {
+  margin: 10px 0 4px 0;
+  padding: 8px;
+  background: #f7f9fc;
+  border: 1px solid #bbc7d2;
+  border-radius: 4px;
+  text-align: center;
+  page-break-inside: avoid;
+}
+.caption {
+  margin: 5px 0 12px 0;
+  font-size: 9.2pt;
+  font-style: italic;
+  color: #465767;
+  text-align: center;
+  page-break-before: avoid;
+}
+hr {
+  border: none;
+  border-top: 1px solid #d5dfe8;
+  margin: 14px 0;
+}
+</style>
+</head>
+<body>
+
+<section class="cover-page">
+  <div class="cover-accent"></div>
+  <p class="cover-label">SEP TO DEC 2026 &nbsp;|&nbsp; TEST (20%)</p>
+  <h1 class="cover-title">Algorithms &amp; Complexity</h1>
+  <p class="cover-subtitle">Complete Worked Solutions for Stacks, Linked Lists, Binary Trees, Binary Search Trees, and Graph Traversals</p>
+
+  <div class="cover-block">
+    <p class="block-heading">Course Details</p>
+    <p class="block-line"><strong>Course Name:</strong> Algorithms and Complexity</p>
+    <p class="block-line"><strong>Course Code:</strong> BCL1313</p>
+    <p class="block-line"><strong>Programme:</strong> Bachelor of Computer Science (Hons)</p>
+    <p class="block-line"><strong>Institution:</strong> SEGi University</p>
+    <p class="block-line"><strong>Total Marks:</strong> 100 Marks (Questions 1 to 4, 25 Marks Each)</p>
+  </div>
+
+  <div class="cover-block">
+    <p class="block-heading">Candidate Details</p>
+    <p class="block-line"><strong>Student Name:</strong> Chan Jing Yi</p>
+    <p class="block-line"><strong>Student ID:</strong> SUOL2500321</p>
+    <p class="block-line"><strong>Date:</strong> 12 December 2026</p>
+  </div>
+</section>
+
+<div class="report-section "><h2>Question 1 (25 Marks)</h2>
+<h3>(a) Selection and Justification of Suitable Data Structures (10 Marks)</h3>
+<h4>i) Mobile application allowing users to undo the most recent action performed (2 Marks)</h4>
+<p><strong>Most Suitable Data Structure:</strong> <strong>Stack</strong></p>
+<p>An undo feature reverses user operations strictly in reverse chronological order, requiring the most recently performed action to be reversed before any earlier action. A stack enforces this Last In, First Out (LIFO) discipline natively by pushing each completed action onto the top of the stack and popping the top entry in constant time <span class="math">O(1)</span> whenever the user triggers an undo command.</p>
+<h4>ii) Company policy where the most recently hired employee is the first to be dismissed during downsizing (2 Marks)</h4>
+<p><strong>Most Suitable Data Structure:</strong> <strong>Stack</strong></p>
+<p>A "last hired, first fired" workforce policy maps directly onto the Last In, First Out (LIFO) behaviour of a stack. Each newly hired employee record is pushed onto the top of the stack upon onboarding, and whenever downsizing is required, the pop operation retrieves and removes the most recently hired employee directly from the top in <span class="math">O(1)</span> time.</p>
+<h4>iii) System managing student records with frequent insertion and deletion in the middle of the collection (2 Marks)</h4>
+<p><strong>Most Suitable Data Structure:</strong> <strong>Linked List</strong></p>
+<p>Frequent insertions and deletions in interior positions perform poorly on arrays because shifting all subsequent elements in contiguous memory requires <span class="math">O(<em>n</em>)</span> data movement per operation. A linked list stores each student record in an independently allocated node connected via pointers; once the target location is reached, inserting or removing a record requires only <span class="math">O(1)</span> pointer updates without relocating any other student records in memory.</p>
+<h4>iv) Music streaming platform storing 10,000 songs with frequent access by index number (2 Marks)</h4>
+<p><strong>Most Suitable Data Structure:</strong> <strong>Array</strong></p>
+<p>An array stores elements in contiguous memory locations, enabling direct random access to any song by its index in constant time <span class="math">O(1)</span> through simple base address arithmetic. Since the collection size is known (10,000 songs) and index based lookup is the dominant operation, an array vastly outperforms a linked list, which requires <span class="math">O(<em>n</em>)</span> sequential traversal, and a stack, which permits access only at the top element.</p>
+<h4>v) Research lab maintaining experimental results in chronological order with occasional insertion between existing records (2 Marks)</h4>
+<p><strong>Most Suitable Data Structure:</strong> <strong>Linked List</strong></p>
+<p>Preserving chronological ordering while inserting newly processed results between existing records requires dynamic growth and flexible insertion at arbitrary interior positions. A linked list accommodates these intermediate insertions cleanly by rewiring node pointers rather than shifting all later experimental entries, while allocating memory on demand as additional results accumulate.</p>
+<hr />
+<h3>(b) The LIFO Principle of a Stack and Real World Examples (5 Marks)</h3>
+<p>A stack is a linear Abstract Data Type (ADT) whose access is restricted to a single designated end known as the <strong>top</strong>. Under the <strong>Last In, First Out (LIFO)</strong> principle, the most recently inserted element is always the first element to be removed, whereas the earliest element inserted remains at the bottom until every element placed above it has been popped. Core operations consist of <code>push</code> (inserting an item onto the top), <code>pop</code> (removing and returning the top item), and <code>peek</code> (inspecting the top item without removing it), each executing in <span class="math">O(1)</span> time.</p>
+<p>Two real world computing scenarios where a stack is the most appropriate data structure are as follows:</p>
+<ol>
+<li><strong>Web Browser Navigation History (Back Button):</strong> Whenever a user navigates from one webpage to another, the browser pushes the current URL onto a history stack. Clicking the Back button pops the most recently visited page from the top of the stack, immediately returning the user to the preceding page in exact reverse order of visitation.</li>
+<li><strong>Program Execution Call Stack (Function Calls and Recursion):</strong> When a program invokes a function or recursive method, the runtime environment pushes an activation record (stack frame) containing parameters, local variables, and the return address onto the call stack. Because the most recently called function must finish executing before control returns to its caller, popping its frame upon completion restores the exact execution state of the calling routine.</li>
+</ol>
+<hr />
+<h3>(c) Manual Transformation of Infix Expression to Postfix Form (10 Marks)</h3>
+<p><strong>Given Infix Expression:</strong></p>
+<p><code>(A - 2 * (B + C) - D * E) * F</code></p>
+<h4>Method 1: Step by Step Precedence and Associativity Transformation</h4>
+<p>Operator precedence places parentheses <code>(...)</code> highest, followed by multiplication <code>*</code>, and then addition <code>+</code> and subtraction <code>-</code>. Operators of equal precedence (<code>+</code> and <code>-</code>, or multiple <code>*</code>) associate strictly from left to right.</p>
+<ol>
+<li>
+<p><strong>Evaluate the innermost parentheses <code>(B + C)</code>:</strong><br />
+   Convert <code>B + C</code> to postfix <code>B C +</code>.<br />
+   Intermediate expression: <code>(A - 2 * [B C +] - D * E) * F</code></p>
+</li>
+<li>
+<p><strong>Apply multiplication <code>*</code> inside the outer parentheses from left to right:</strong><br />
+   First multiplication: <code>2 * [B C +]</code> becomes <code>2 B C + *</code>.<br />
+   Second multiplication: <code>D * E</code> becomes <code>D E *</code>.<br />
+   Intermediate expression: <code>(A - [2 B C + *] - [D E *]) * F</code></p>
+</li>
+<li>
+<p><strong>Apply subtraction <code>-</code> inside the outer parentheses from left to right:</strong><br />
+   First subtraction: <code>A - [2 B C + *]</code> becomes <code>A 2 B C + * -</code>.<br />
+   Second subtraction: <code>[A 2 B C + * -] - [D E *]</code> becomes <code>A 2 B C + * - D E * -</code>.<br />
+   The outer parentheses are now fully resolved.<br />
+   Intermediate expression: <code>[A 2 B C + * - D E * -] * F</code></p>
+</li>
+<li>
+<p><strong>Apply the remaining outer multiplication <code>*</code>:</strong><br />
+<code>[A 2 B C + * - D E * -] * F</code> becomes <code>A 2 B C + * - D E * - F *</code>.</p>
+</li>
+</ol>
+<h4>Method 2: Complete Manual Stack Trace Verification</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Step</th>
+<th style="text-align: center;">Token</th>
+<th style="text-align: left;">Action Performed</th>
+<th style="text-align: left;">Operator Stack (Bottom to Top)</th>
+<th style="text-align: left;">Postfix Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: center;"><code>(</code></td>
+<td style="text-align: left;">Push <code>(</code> onto stack</td>
+<td style="text-align: left;"><code>(</code></td>
+<td style="text-align: left;"><em>(empty)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: left;">Append operand <code>A</code> to output</td>
+<td style="text-align: left;"><code>(</code></td>
+<td style="text-align: left;"><code>A</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: center;"><code>-</code></td>
+<td style="text-align: left;">Top is <code>(</code>; push <code>-</code></td>
+<td style="text-align: left;"><code>( -</code></td>
+<td style="text-align: left;"><code>A</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;">Append operand <code>2</code> to output</td>
+<td style="text-align: left;"><code>( -</code></td>
+<td style="text-align: left;"><code>A 2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: center;"><code>*</code></td>
+<td style="text-align: left;"><code>*</code> has higher precedence than <code>-</code>; push <code>*</code></td>
+<td style="text-align: left;"><code>( - *</code></td>
+<td style="text-align: left;"><code>A 2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: center;"><code>(</code></td>
+<td style="text-align: left;">Push <code>(</code> onto stack</td>
+<td style="text-align: left;"><code>( - * (</code></td>
+<td style="text-align: left;"><code>A 2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: center;"><code>B</code></td>
+<td style="text-align: left;">Append operand <code>B</code> to output</td>
+<td style="text-align: left;"><code>( - * (</code></td>
+<td style="text-align: left;"><code>A 2 B</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: center;"><code>+</code></td>
+<td style="text-align: left;">Top is <code>(</code>; push <code>+</code></td>
+<td style="text-align: left;"><code>( - * ( +</code></td>
+<td style="text-align: left;"><code>A 2 B</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: center;"><code>C</code></td>
+<td style="text-align: left;">Append operand <code>C</code> to output</td>
+<td style="text-align: left;"><code>( - * ( +</code></td>
+<td style="text-align: left;"><code>A 2 B C</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: center;"><code>)</code></td>
+<td style="text-align: left;">Pop <code>+</code> to output; pop and discard <code>(</code></td>
+<td style="text-align: left;"><code>( - *</code></td>
+<td style="text-align: left;"><code>A 2 B C +</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: center;"><code>-</code></td>
+<td style="text-align: left;">Pop <code>*</code> (higher prec.), pop <code>-</code> (equal prec., left assoc.); push <code>-</code></td>
+<td style="text-align: left;"><code>( -</code></td>
+<td style="text-align: left;"><code>A 2 B C + * -</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: center;"><code>D</code></td>
+<td style="text-align: left;">Append operand <code>D</code> to output</td>
+<td style="text-align: left;"><code>( -</code></td>
+<td style="text-align: left;"><code>A 2 B C + * - D</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: center;"><code>*</code></td>
+<td style="text-align: left;"><code>*</code> has higher precedence than <code>-</code>; push <code>*</code></td>
+<td style="text-align: left;"><code>( - *</code></td>
+<td style="text-align: left;"><code>A 2 B C + * - D</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: center;"><code>E</code></td>
+<td style="text-align: left;">Append operand <code>E</code> to output</td>
+<td style="text-align: left;"><code>( - *</code></td>
+<td style="text-align: left;"><code>A 2 B C + * - D E</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">15</td>
+<td style="text-align: center;"><code>)</code></td>
+<td style="text-align: left;">Pop <code>*</code> and <code>-</code> to output; pop and discard <code>(</code></td>
+<td style="text-align: left;"><em>(empty)</em></td>
+<td style="text-align: left;"><code>A 2 B C + * - D E * -</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: center;"><code>*</code></td>
+<td style="text-align: left;">Stack is empty; push <code>*</code></td>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;"><code>A 2 B C + * - D E * -</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">17</td>
+<td style="text-align: center;"><code>F</code></td>
+<td style="text-align: left;">Append operand <code>F</code> to output</td>
+<td style="text-align: left;"><code>*</code></td>
+<td style="text-align: left;"><code>A 2 B C + * - D E * - F</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">18</td>
+<td style="text-align: center;">End</td>
+<td style="text-align: left;">Pop remaining <code>*</code> to output</td>
+<td style="text-align: left;"><em>(empty)</em></td>
+<td style="text-align: left;"><code>A 2 B C + * - D E * - F *</code></td>
+</tr>
+</tbody>
+</table>
+<p class="caption">Table 1. Manual stack trace for converting <code>(A - 2 * (B + C) - D * E) * F</code> into postfix form.</p>
+<p><strong>Final Postfix Expression:</strong> <code>A 2 B C + * - D E * - F *</code></p>
+<hr /></div>
+<div class="report-section section-break"><h2>Question 2 (25 Marks)</h2>
+<h3>(a) Definition of a Linked List and Comparison with Arrays (5 Marks)</h3>
+<p>A <strong>linked list</strong> is a dynamic linear data structure composed of a sequence of independent elements called <strong>nodes</strong>. In a singly linked list, each node contains two fields: a <strong>data</strong> field that holds the stored value, and a <strong>next</strong> pointer (reference) that stores the memory address of the subsequent node in the list. Entry to the list is maintained through a special pointer called <code>head</code> pointing to the first node, while the final node stores <code>NULL</code> in its <code>next</code> field to signify the end of the sequence.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Comparison Criterion</th>
+<th style="text-align: left;">Singly Linked List</th>
+<th style="text-align: left;">Array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Memory Allocation</strong></td>
+<td style="text-align: left;">Dynamic and noncontiguous; individual nodes are allocated on the heap as needed and freed upon removal, with extra per node memory overhead for storing the <code>next</code> pointer.</td>
+<td style="text-align: left;">Static (or fixed block) and contiguous; all elements occupy a single unbroken block of memory whose capacity must be allocated in advance or reallocated and copied when resized.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Access Time</strong></td>
+<td style="text-align: left;">Sequential access only; reaching the <span class="math"><em>i</em></span>th element requires following pointers from <code>head</code> one node at a time, taking <span class="math">O(<em>n</em>)</span> time in the average and worst cases (<span class="math">O(1)</span> only at <code>head</code>).</td>
+<td style="text-align: left;">Direct random access; the address of any element <code>arr[i]</code> is computed immediately from the base address and index offset, taking <span class="math">O(1)</span> constant time.</td>
+</tr>
+</tbody>
+</table>
+<p class="caption">Table 2. Comparison of singly linked lists and arrays across memory allocation and access time.</p>
+<hr />
+<h3>(b) Traversal in a Linked List and the Role of Pointers (5 Marks)</h3>
+<p><strong>Traversal</strong> is the systematic process of visiting every node in a linked list sequentially from the first node to the last in order to display, search, count, or process the stored values. Because nodes are scattered across noncontiguous heap locations rather than placed side by side, traversal relies entirely on pointers to navigate from one node to the next.</p>
+<p>The <strong><code>head</code> pointer</strong> anchors the structure by holding the address of the first node; it must never be overwritten during traversal, otherwise the reference to the start of the list would be lost. Instead, a temporary traversal pointer (commonly named <code>current</code> or <code>temp</code>) is initialized to <code>head</code>. Inside a loop that repeats while <code>current != NULL</code>, the algorithm accesses the node's payload (<code>current-&gt;data</code>) and then advances the pointer by executing <code>current = current-&gt;next</code>, replacing the current address with the memory address stored inside the node's link field. Once <code>current</code> follows the <code>next</code> field of the last node and becomes <code>NULL</code>, the loop terminates cleanly. Every node is visited exactly once, yielding <span class="math">O(<em>n</em>)</span> time complexity and <span class="math">O(1)</span> auxiliary space.</p>
+<hr />
+<h3>(c) Insertion of <code>newNode</code> at the End of a Singly Linked List (8 Marks)</h3>
+<p>Given the singly linked list <code>head -&gt; [10] -&gt; [20] -&gt; [30 | NULL]</code> and a new node <code>newNode = [40 | NULL]</code>, inserting <code>newNode</code> at the end proceeds through the following steps:</p>
+<ol>
+<li><strong>Initialize <code>newNode</code>:</strong> Create <code>newNode</code> with data value <code>40</code> and ensure <code>newNode-&gt;next = NULL</code>, since it will become the new final node of the list.</li>
+<li><strong>Handle Empty List Case:</strong> Check whether <code>head == NULL</code>. If the list were empty, assign <code>head = newNode</code> and stop. Here, <code>head</code> points to node <code>10</code>, so the list is nonempty.</li>
+<li><strong>Set Traversal Pointer:</strong> Initialize a temporary pointer <code>temp = head</code> so <code>temp</code> points to node <code>10</code> without modifying <code>head</code>.</li>
+<li><strong>Traverse to the Final Node:</strong> Loop while <code>temp-&gt;next != NULL</code>, advancing <code>temp = temp-&gt;next</code>. Starting at node <code>10</code>, <code>temp-&gt;next</code> points to <code>20</code> (not <code>NULL</code>), so <code>temp</code> advances to <code>20</code>. At node <code>20</code>, <code>temp-&gt;next</code> points to <code>30</code> (not <code>NULL</code>), so <code>temp</code> advances to <code>30</code>. At node <code>30</code>, <code>temp-&gt;next</code> is <code>NULL</code>, so the loop terminates with <code>temp</code> pointing to the last node (<code>30</code>).</li>
+<li><strong>Link <code>newNode</code> to the Last Node:</strong> Assign <code>temp-&gt;next = newNode</code>. Node <code>30</code>'s <code>next</code> field now points to node <code>40</code> instead of <code>NULL</code>, while node <code>40</code>'s <code>next</code> field remains <code>NULL</code>.</li>
+</ol>
+
+<div class="svg-fig">
+<svg viewBox="0 0 680 275" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#173D57"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C05621"/>
+    </marker>
+  </defs>
+
+  <!-- Panel 1: Traversal to last node -->
+  <text x="14" y="20" font-size="11.5" font-weight="700" fill="#173D57">Step 1 to 4: Traverse with temp until temp-&gt;next == NULL</text>
+
+  <!-- head label -->
+  <text x="58" y="40" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+  <line x1="58" y1="44" x2="58" y2="57" stroke="#173D57" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Node 10 -->
+  <rect x="28" y="60" width="56" height="32" rx="3" fill="#E6EEF5" stroke="#173D57" stroke-width="1.5"/>
+  <rect x="84" y="60" width="26" height="32" rx="3" fill="#D4E2EE" stroke="#173D57" stroke-width="1.5"/>
+  <text x="56" y="81" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">10</text>
+  <circle cx="97" cy="76" r="3.5" fill="#173D57"/>
+  <line x1="101" y1="76" x2="152" y2="76" stroke="#173D57" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Node 20 -->
+  <rect x="156" y="60" width="56" height="32" rx="3" fill="#E6EEF5" stroke="#173D57" stroke-width="1.5"/>
+  <rect x="212" y="60" width="26" height="32" rx="3" fill="#D4E2EE" stroke="#173D57" stroke-width="1.5"/>
+  <text x="184" y="81" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">20</text>
+  <circle cx="225" cy="76" r="3.5" fill="#173D57"/>
+  <line x1="229" y1="76" x2="280" y2="76" stroke="#173D57" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Node 30 -->
+  <rect x="284" y="60" width="56" height="32" rx="3" fill="#E6EEF5" stroke="#173D57" stroke-width="1.5"/>
+  <rect x="340" y="60" width="26" height="32" rx="3" fill="#D4E2EE" stroke="#173D57" stroke-width="1.5"/>
+  <text x="312" y="81" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">30</text>
+  <line x1="340" y1="60" x2="366" y2="92" stroke="#173D57" stroke-width="1.2"/>
+  <line x1="366" y1="60" x2="340" y2="92" stroke="#173D57" stroke-width="1.2"/>
+  <text x="388" y="80" font-size="10" fill="#4A5C6D">NULL</text>
+
+  <!-- temp pointer at 30 -->
+  <text x="312" y="40" font-size="10.5" font-weight="700" fill="#C05621" text-anchor="middle">temp (stops here)</text>
+  <line x1="312" y1="44" x2="312" y2="57" stroke="#C05621" stroke-width="1.5" marker-end="url(#arr-accent)"/>
+
+  <!-- newNode 40 waiting -->
+  <rect x="466" y="60" width="56" height="32" rx="3" fill="#FDEBD0" stroke="#C05621" stroke-width="1.5"/>
+  <rect x="522" y="60" width="26" height="32" rx="3" fill="#FAD7A0" stroke="#C05621" stroke-width="1.5"/>
+  <text x="494" y="81" font-size="12" font-weight="700" fill="#9C4221" text-anchor="middle">40</text>
+  <line x1="522" y1="60" x2="548" y2="92" stroke="#C05621" stroke-width="1.2"/>
+  <line x1="548" y1="60" x2="522" y2="92" stroke="#C05621" stroke-width="1.2"/>
+  <text x="570" y="80" font-size="10" fill="#4A5C6D">NULL</text>
+  <text x="507" y="40" font-size="10.5" font-weight="700" fill="#C05621" text-anchor="middle">newNode</text>
+  <line x1="507" y1="44" x2="507" y2="57" stroke="#C05621" stroke-width="1.5" marker-end="url(#arr-accent)"/>
+
+  <!-- Divider -->
+  <line x1="14" y1="126" x2="666" y2="126" stroke="#BBC7D2" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Panel 2: Final linked list -->
+  <text x="14" y="150" font-size="11.5" font-weight="700" fill="#173D57">Step 5: Link temp-&gt;next = newNode (Final Singly Linked List)</text>
+
+  <!-- head label -->
+  <text x="58" y="176" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+  <line x1="58" y1="180" x2="58" y2="193" stroke="#173D57" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Node 10 -->
+  <rect x="28" y="196" width="56" height="32" rx="3" fill="#E6EEF5" stroke="#173D57" stroke-width="1.5"/>
+  <rect x="84" y="196" width="26" height="32" rx="3" fill="#D4E2EE" stroke="#173D57" stroke-width="1.5"/>
+  <text x="56" y="217" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">10</text>
+  <circle cx="97" cy="212" r="3.5" fill="#173D57"/>
+  <line x1="101" y1="212" x2="152" y2="212" stroke="#173D57" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Node 20 -->
+  <rect x="156" y="196" width="56" height="32" rx="3" fill="#E6EEF5" stroke="#173D57" stroke-width="1.5"/>
+  <rect x="212" y="196" width="26" height="32" rx="3" fill="#D4E2EE" stroke="#173D57" stroke-width="1.5"/>
+  <text x="184" y="217" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">20</text>
+  <circle cx="225" cy="212" r="3.5" fill="#173D57"/>
+  <line x1="229" y1="212" x2="280" y2="212" stroke="#173D57" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Node 30 -->
+  <rect x="284" y="196" width="56" height="32" rx="3" fill="#E6EEF5" stroke="#173D57" stroke-width="1.5"/>
+  <rect x="340" y="196" width="26" height="32" rx="3" fill="#D4E2EE" stroke="#173D57" stroke-width="1.5"/>
+  <text x="312" y="217" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">30</text>
+  <circle cx="353" cy="212" r="3.5" fill="#C05621"/>
+  <line x1="357" y1="212" x2="412" y2="212" stroke="#C05621" stroke-width="2" marker-end="url(#arr-accent)"/>
+  <text x="385" y="203" font-size="9.5" font-weight="700" fill="#C05621" text-anchor="middle">new link</text>
+
+  <!-- Node 40 -->
+  <rect x="416" y="196" width="56" height="32" rx="3" fill="#FDEBD0" stroke="#C05621" stroke-width="1.5"/>
+  <rect x="472" y="196" width="26" height="32" rx="3" fill="#FAD7A0" stroke="#C05621" stroke-width="1.5"/>
+  <text x="444" y="217" font-size="12" font-weight="700" fill="#9C4221" text-anchor="middle">40</text>
+  <line x1="472" y1="196" x2="498" y2="228" stroke="#C05621" stroke-width="1.2"/>
+  <line x1="498" y1="196" x2="472" y2="228" stroke="#C05621" stroke-width="1.2"/>
+  <text x="522" y="216" font-size="10" fill="#4A5C6D">NULL</text>
+
+  <text x="312" y="250" font-size="10" fill="#4A5C6D" text-anchor="middle">temp</text>
+  <text x="457" y="250" font-size="10" font-weight="700" fill="#C05621" text-anchor="middle">newNode (new tail)</text>
+</svg>
+</div>
+
+<p class="caption">Figure 1. Pointer traversal and insertion of <code>newNode</code> (40) at the end of the singly linked list.</p>
+<hr />
+<h3>(d) Doubly Linked List Music Playlist Operations (7 Marks)</h3>
+<h4>i) Doubly Linked List State After Each Operation (3 Marks)</h4>
+<p>Each node in the doubly linked list stores a <code>prev</code> pointer, the song title, and a <code>next</code> pointer. Operations 1 through 7 transform the playlist as illustrated below:</p>
+<ol>
+<li><strong>Add "Song A" at the start:</strong> <code>NULL &lt;- [Song A] -&gt; NULL</code> (<code>head = Song A</code>, <code>tail = Song A</code>).</li>
+<li><strong>Add "Song B" at the end:</strong> <code>NULL &lt;- [Song A] &lt;-&gt; [Song B] -&gt; NULL</code> (<code>head = Song A</code>, <code>tail = Song B</code>).</li>
+<li><strong>Add "Song C" after "Song A":</strong> <code>NULL &lt;- [Song A] &lt;-&gt; [Song C] &lt;-&gt; [Song B] -&gt; NULL</code> (<code>head = Song A</code>, <code>tail = Song B</code>).</li>
+<li><strong>Delete "Song B":</strong> <code>NULL &lt;- [Song A] &lt;-&gt; [Song C] -&gt; NULL</code> (<code>head = Song A</code>, <code>tail = Song C</code>).</li>
+<li><strong>Move to the next song from "Song A":</strong> Following <code>next</code> from Song A sets <code>current = Song C</code>.</li>
+<li><strong>Add "Song D" at the end:</strong> <code>NULL &lt;- [Song A] &lt;-&gt; [Song C] &lt;-&gt; [Song D] -&gt; NULL</code> (<code>head = Song A</code>, <code>tail = Song D</code>, <code>current = Song C</code>).</li>
+<li><strong>Move to the previous song from the current song:</strong> Following <code>prev</code> from Song C sets <code>current = Song A</code>.</li>
+</ol>
+<div class="svg-fig"><svg viewBox="0 0 690 410" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+<defs>
+          <marker id="darr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#173D57"/>
+          </marker>
+          <marker id="darr-prev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A6B82"/>
+          </marker>
+        </defs>
+<rect x="4" y="10" width="682" height="52" rx="4" fill="#FFFFFF" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="40" font-size="10" font-weight="700" fill="#173D57">1. Add Song A at start</text>
+<text x="176" y="40" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="36" x2="190" y2="36" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="23" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="222" y="23" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="292" y="23" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="257" y="40" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song A</text>
+<line x1="204" y1="23" x2="222" y2="49" stroke="#173D57" stroke-width="0.9"/>
+<line x1="292" y1="23" x2="310" y2="49" stroke="#173D57" stroke-width="0.9"/>
+<text x="257" y="20" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head / tail</text>
+<line x1="310" y1="36" x2="324" y2="36" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="340" y="40" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<rect x="4" y="66" width="682" height="52" rx="4" fill="#F1F5F9" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="96" font-size="10" font-weight="700" fill="#173D57">2. Add Song B at end</text>
+<text x="176" y="96" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="92" x2="190" y2="92" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="79" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="222" y="79" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="292" y="79" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="257" y="96" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song A</text>
+<line x1="204" y1="79" x2="222" y2="105" stroke="#173D57" stroke-width="0.9"/>
+<circle cx="301" cy="88" r="2.5" fill="#173D57"/>
+<text x="257" y="76" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+<line x1="304" y1="88" x2="342" y2="88" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="350" y1="96" x2="310" y2="96" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="344" y="79" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="362" y="79" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="432" y="79" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="397" y="96" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song B</text>
+<circle cx="353" cy="96" r="2.5" fill="#4A6B82"/>
+<line x1="432" y1="79" x2="450" y2="105" stroke="#173D57" stroke-width="0.9"/>
+<text x="397" y="76" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">tail</text>
+<line x1="450" y1="92" x2="464" y2="92" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="480" y="96" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<rect x="4" y="122" width="682" height="52" rx="4" fill="#FFFFFF" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="152" font-size="10" font-weight="700" fill="#173D57">3. Add Song C after Song A</text>
+<text x="176" y="152" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="148" x2="190" y2="148" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="135" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="222" y="135" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="292" y="135" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="257" y="152" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song A</text>
+<line x1="204" y1="135" x2="222" y2="161" stroke="#173D57" stroke-width="0.9"/>
+<circle cx="301" cy="144" r="2.5" fill="#173D57"/>
+<text x="257" y="132" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+<line x1="304" y1="144" x2="342" y2="144" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="350" y1="152" x2="310" y2="152" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="344" y="135" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="362" y="135" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="432" y="135" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="397" y="152" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song C</text>
+<circle cx="353" cy="152" r="2.5" fill="#4A6B82"/>
+<circle cx="441" cy="144" r="2.5" fill="#173D57"/>
+<line x1="444" y1="144" x2="482" y2="144" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="490" y1="152" x2="450" y2="152" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="484" y="135" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="502" y="135" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="572" y="135" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="537" y="152" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song B</text>
+<circle cx="493" cy="152" r="2.5" fill="#4A6B82"/>
+<line x1="572" y1="135" x2="590" y2="161" stroke="#173D57" stroke-width="0.9"/>
+<text x="537" y="132" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">tail</text>
+<line x1="590" y1="148" x2="604" y2="148" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="620" y="152" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<rect x="4" y="178" width="682" height="52" rx="4" fill="#F1F5F9" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="208" font-size="10" font-weight="700" fill="#173D57">4. Delete Song B</text>
+<text x="176" y="208" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="204" x2="190" y2="204" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="191" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="222" y="191" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="292" y="191" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="257" y="208" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song A</text>
+<line x1="204" y1="191" x2="222" y2="217" stroke="#173D57" stroke-width="0.9"/>
+<circle cx="301" cy="200" r="2.5" fill="#173D57"/>
+<text x="257" y="188" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+<line x1="304" y1="200" x2="342" y2="200" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="350" y1="208" x2="310" y2="208" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="344" y="191" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="362" y="191" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="432" y="191" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="397" y="208" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song C</text>
+<circle cx="353" cy="208" r="2.5" fill="#4A6B82"/>
+<line x1="432" y1="191" x2="450" y2="217" stroke="#173D57" stroke-width="0.9"/>
+<text x="397" y="188" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">tail</text>
+<line x1="450" y1="204" x2="464" y2="204" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="480" y="208" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<rect x="4" y="234" width="682" height="52" rx="4" fill="#FFFFFF" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="264" font-size="10" font-weight="700" fill="#173D57">5. Move next from Song A</text>
+<text x="176" y="264" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="260" x2="190" y2="260" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="247" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="222" y="247" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="292" y="247" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="257" y="264" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song A</text>
+<line x1="204" y1="247" x2="222" y2="273" stroke="#173D57" stroke-width="0.9"/>
+<circle cx="301" cy="256" r="2.5" fill="#173D57"/>
+<text x="257" y="244" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+<line x1="304" y1="256" x2="342" y2="256" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="350" y1="264" x2="310" y2="264" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="344" y="247" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#C05621" stroke-width="1.2"/>
+<rect x="362" y="247" width="70" height="26" fill="#FDEBD0" stroke="#C05621" stroke-width="1.2"/>
+<rect x="432" y="247" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#C05621" stroke-width="1.2"/>
+<text x="397" y="264" font-size="10.5" font-weight="700" fill="#9C4221" text-anchor="middle">Song C</text>
+<circle cx="353" cy="264" r="2.5" fill="#4A6B82"/>
+<line x1="432" y1="247" x2="450" y2="273" stroke="#C05621" stroke-width="0.9"/>
+<text x="397" y="244" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">tail</text>
+<text x="397" y="283" font-size="8.5" font-weight="700" fill="#C05621" text-anchor="middle">current</text>
+<line x1="450" y1="260" x2="464" y2="260" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="480" y="264" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<rect x="4" y="290" width="682" height="52" rx="4" fill="#F1F5F9" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="320" font-size="10" font-weight="700" fill="#173D57">6. Add Song D at end</text>
+<text x="176" y="320" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="316" x2="190" y2="316" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="303" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="222" y="303" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="292" y="303" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="257" y="320" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song A</text>
+<line x1="204" y1="303" x2="222" y2="329" stroke="#173D57" stroke-width="0.9"/>
+<circle cx="301" cy="312" r="2.5" fill="#173D57"/>
+<text x="257" y="300" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+<line x1="304" y1="312" x2="342" y2="312" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="350" y1="320" x2="310" y2="320" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="344" y="303" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#C05621" stroke-width="1.2"/>
+<rect x="362" y="303" width="70" height="26" fill="#FDEBD0" stroke="#C05621" stroke-width="1.2"/>
+<rect x="432" y="303" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#C05621" stroke-width="1.2"/>
+<text x="397" y="320" font-size="10.5" font-weight="700" fill="#9C4221" text-anchor="middle">Song C</text>
+<circle cx="353" cy="320" r="2.5" fill="#4A6B82"/>
+<circle cx="441" cy="312" r="2.5" fill="#173D57"/>
+<text x="397" y="339" font-size="8.5" font-weight="700" fill="#C05621" text-anchor="middle">current</text>
+<line x1="444" y1="312" x2="482" y2="312" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="490" y1="320" x2="450" y2="320" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="484" y="303" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="502" y="303" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="572" y="303" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="537" y="320" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song D</text>
+<circle cx="493" cy="320" r="2.5" fill="#4A6B82"/>
+<line x1="572" y1="303" x2="590" y2="329" stroke="#173D57" stroke-width="0.9"/>
+<text x="537" y="300" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">tail</text>
+<line x1="590" y1="316" x2="604" y2="316" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="620" y="320" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<rect x="4" y="346" width="682" height="52" rx="4" fill="#FFFFFF" stroke="#DDE6EE" stroke-width="0.8"/>
+<text x="12" y="376" font-size="10" font-weight="700" fill="#173D57">7. Move prev from current</text>
+<text x="176" y="376" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+<line x1="202" y1="372" x2="190" y2="372" stroke="#4A6B82" stroke-width="1.2" marker-end="url(#darr-prev)"/>
+<rect x="204" y="359" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#C05621" stroke-width="1.2"/>
+<rect x="222" y="359" width="70" height="26" fill="#FDEBD0" stroke="#C05621" stroke-width="1.2"/>
+<rect x="292" y="359" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#C05621" stroke-width="1.2"/>
+<text x="257" y="376" font-size="10.5" font-weight="700" fill="#9C4221" text-anchor="middle">Song A</text>
+<line x1="204" y1="359" x2="222" y2="385" stroke="#C05621" stroke-width="0.9"/>
+<circle cx="301" cy="368" r="2.5" fill="#173D57"/>
+<text x="257" y="356" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">head</text>
+<text x="257" y="395" font-size="8.5" font-weight="700" fill="#C05621" text-anchor="middle">current</text>
+<line x1="304" y1="368" x2="342" y2="368" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="350" y1="376" x2="310" y2="376" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="344" y="359" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="362" y="359" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="432" y="359" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="397" y="376" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song C</text>
+<circle cx="353" cy="376" r="2.5" fill="#4A6B82"/>
+<circle cx="441" cy="368" r="2.5" fill="#173D57"/>
+<line x1="444" y1="368" x2="482" y2="368" stroke="#173D57" stroke-width="1.3" marker-end="url(#darr)"/>
+<line x1="490" y1="376" x2="450" y2="376" stroke="#4A6B82" stroke-width="1.3" marker-end="url(#darr-prev)"/>
+<rect x="484" y="359" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<rect x="502" y="359" width="70" height="26" fill="#E6EEF5" stroke="#173D57" stroke-width="1.2"/>
+<rect x="572" y="359" width="18" height="26" rx="2" fill="#D4E2EE" stroke="#173D57" stroke-width="1.2"/>
+<text x="537" y="376" font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">Song D</text>
+<circle cx="493" cy="376" r="2.5" fill="#4A6B82"/>
+<line x1="572" y1="359" x2="590" y2="385" stroke="#173D57" stroke-width="0.9"/>
+<text x="537" y="356" font-size="8.2" font-weight="700" fill="#173D57" text-anchor="middle">tail</text>
+<line x1="590" y1="372" x2="604" y2="372" stroke="#173D57" stroke-width="1.2" marker-end="url(#darr)"/>
+<text x="620" y="376" font-size="9" fill="#5A6C7D" text-anchor="middle">NULL</text>
+</svg></div>
+<p class="caption">Figure 2. Doubly linked list state after each of the seven playlist operations, showing <code>prev</code> and <code>next</code> pointers, <code>head</code>, <code>tail</code>, and <code>current</code>.</p>
+<h4>ii) Current Song After Step 7 (2 Marks)</h4>
+<p>The current song after step 7 is <strong>"Song A"</strong>. In step 5, moving forward from Song A positioned <code>current</code> at Song C. Appending Song D at the tail in step 6 left <code>current</code> unchanged at Song C. In step 7, traversing <code>current = current-&gt;prev</code> moved back one node from Song C to <strong>Song A</strong>.</p>
+<h4>iii) Current Song After Moving Forward Two Songs (2 Marks)</h4>
+<p>Starting from <code>current = Song A</code> in the playlist <code>Song A &lt;-&gt; Song C &lt;-&gt; Song D</code>:</p>
+<ol>
+<li><strong>First move forward (<code>current = current-&gt;next</code>):</strong> moves from Song A to <strong>Song C</strong>.</li>
+<li><strong>Second move forward (<code>current = current-&gt;next</code>):</strong> moves from Song C to <strong>Song D</strong>.</li>
+</ol>
+<p>The resulting current song is <strong>"Song D"</strong>.</p>
+<hr /></div>
+<div class="report-section section-break"><h2>Question 3 (25 Marks)</h2>
+<h3>(a) Distinction Between a Binary Tree and a Binary Search Tree (5 Marks)</h3>
+<p>A <strong>binary tree</strong> is a general position oriented hierarchical data structure in which every node has at most two children, designated as the left child and the right child, with <strong>no ordering constraint</strong> governing the relationship between node values. Because values may appear anywhere in the hierarchy, searching for a specific target requires examining up to all <span class="math"><em>n</em></span> nodes in <span class="math">O(<em>n</em>)</span> time.</p>
+<p>A <strong>binary search tree (BST)</strong> is a specialized value oriented binary tree that enforces a strict ordering invariant at every node <span class="math"><em>n</em></span>: every key in <span class="math"><em>n</em></span>'s left subtree is smaller than <span class="math"><em>n</em></span>'s key, every key in <span class="math"><em>n</em></span>'s right subtree is larger than <span class="math"><em>n</em></span>'s key, and both subtrees are themselves valid binary search trees. This ordering allows search, insertion, and deletion to discard roughly half the remaining nodes at each step, achieving <span class="math">O(log <em>n</em>)</span> average time complexity on balanced trees (degrading to <span class="math">O(<em>n</em>)</span> if skewed), and guarantees that an inorder traversal outputs all keys in sorted ascending order.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Structure</th>
+<th style="text-align: left;">Key Structural Rule</th>
+<th style="text-align: left;">Real World Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Binary Tree</strong></td>
+<td style="text-align: left;">At most two children per node; no value ordering required.</td>
+<td style="text-align: left;"><strong>Arithmetic Expression Tree</strong> in compilers and calculators, where internal nodes hold operators (<code>+</code>, <code>*</code>) and leaves hold operands, preserving evaluation hierarchy by position.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Binary Search Tree</strong></td>
+<td style="text-align: left;">At most two children per node; left subtree keys <span class="math">&lt;</span> node key <span class="math">&lt;</span> right subtree keys.</td>
+<td style="text-align: left;"><strong>Database Index or Compiler Symbol Table</strong>, enabling fast ordered key lookup, range queries, and alphabetically sorted retrieval of identifiers.</td>
+</tr>
+</tbody>
+</table>
+<p class="caption">Table 3. Structural distinction and real world applications of binary trees and binary search trees.</p>
+<hr />
+<h3>(b) Binary Search Tree Construction for <code>C, O, N, F, E, R, E, N, C, E</code> (5 Marks)</h3>
+<p>Using alphabetical ordering (<code>A &lt; B &lt; ... &lt; Z</code>) and the strict Binary Search Tree definition where each node's value is strictly greater than all values in its left subtree and strictly less than all values in its right subtree (so duplicate keys are not inserted as separate nodes), the insertion sequence proceeds as follows:</p>
+<ol>
+<li><strong>Insert <code>C</code>:</strong> Tree is empty; <code>C</code> becomes the <strong>root</strong>.</li>
+<li><strong>Insert <code>O</code>:</strong> <code>O &gt; C</code> <span class="math">&rarr;</span> insert <code>O</code> as the <strong>right child of <code>C</code></strong>.</li>
+<li><strong>Insert <code>N</code>:</strong> <code>N &gt; C</code>, <code>N &lt; O</code> <span class="math">&rarr;</span> insert <code>N</code> as the <strong>left child of <code>O</code></strong>.</li>
+<li><strong>Insert <code>F</code>:</strong> <code>F &gt; C</code>, <code>F &lt; O</code>, <code>F &lt; N</code> <span class="math">&rarr;</span> insert <code>F</code> as the <strong>left child of <code>N</code></strong>.</li>
+<li><strong>Insert <code>E</code>:</strong> <code>E &gt; C</code>, <code>E &lt; O</code>, <code>E &lt; N</code>, <code>E &lt; F</code> <span class="math">&rarr;</span> insert <code>E</code> as the <strong>left child of <code>F</code></strong>.</li>
+<li><strong>Insert <code>R</code>:</strong> <code>R &gt; C</code>, <code>R &gt; O</code> <span class="math">&rarr;</span> insert <code>R</code> as the <strong>right child of <code>O</code></strong>.</li>
+<li><strong>Insert <code>E</code> (duplicate):</strong> <code>E</code> already exists in the tree <span class="math">&rarr;</span> ignored (duplicate count for <code>E</code> becomes 2).</li>
+<li><strong>Insert <code>N</code> (duplicate):</strong> <code>N</code> already exists in the tree <span class="math">&rarr;</span> ignored (duplicate count for <code>N</code> becomes 2).</li>
+<li><strong>Insert <code>C</code> (duplicate):</strong> <code>C</code> already exists in the tree <span class="math">&rarr;</span> ignored (duplicate count for <code>C</code> becomes 2).</li>
+<li><strong>Insert <code>E</code> (duplicate):</strong> <code>E</code> already exists in the tree <span class="math">&rarr;</span> ignored (duplicate count for <code>E</code> becomes 3).</li>
+</ol>
+<p>Verification via inorder traversal yields <code>C, E, F, N, O, R</code>, which is strictly sorted alphabetically. <em>(Note: If an alternative convention permitting duplicates in the right subtree via <span class="math">&ge;</span> is used, the second <code>E</code> attaches as the right child of <code>E</code>, the second <code>N</code> attaches as the right child of <code>N</code>, the second <code>C</code> attaches as the left child of the first <code>E</code>, and the third <code>E</code> attaches as the right child of the second <code>E</code>, as shown alongside the primary strict BST in Figure 3.)</em></p>
+
+<div class="svg-fig">
+<svg viewBox="0 0 680 295" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <!-- Left Panel: Strict BST (Unique Keys) -->
+  <rect x="8" y="8" width="318" height="278" rx="5" fill="#FFFFFF" stroke="#BBC7D2" stroke-width="1"/>
+  <text x="167" y="28" font-size="11" font-weight="700" fill="#173D57" text-anchor="middle">Primary: Strict BST (Unique Keys)</text>
+  <text x="167" y="42" font-size="9" fill="#4A5C6D" text-anchor="middle">Duplicates E, N, C, E ignored (L &lt; Node &lt; R)</text>
+
+  <!-- Edges (Left panel) -->
+  <line x1="115" y1="74" x2="205" y2="118" stroke="#173D57" stroke-width="1.6"/>
+  <line x1="205" y1="118" x2="145" y2="164" stroke="#173D57" stroke-width="1.6"/>
+  <line x1="205" y1="118" x2="265" y2="164" stroke="#173D57" stroke-width="1.6"/>
+  <line x1="145" y1="164" x2="95" y2="210" stroke="#173D57" stroke-width="1.6"/>
+  <line x1="95" y1="210" x2="55" y2="256" stroke="#173D57" stroke-width="1.6"/>
+
+  <!-- Nodes (Left panel) -->
+  <g fill="#E6EEF5" stroke="#173D57" stroke-width="1.6">
+    <circle cx="115" cy="74" r="16"/>
+    <circle cx="205" cy="118" r="16"/>
+    <circle cx="145" cy="164" r="16"/>
+    <circle cx="265" cy="164" r="16"/>
+    <circle cx="95" cy="210" r="16"/>
+    <circle cx="55" cy="256" r="16"/>
+  </g>
+  <g font-size="12.5" font-weight="700" fill="#173D57" text-anchor="middle">
+    <text x="115" y="79">C</text>
+    <text x="205" y="123">O</text>
+    <text x="145" y="169">N</text>
+    <text x="265" y="169">R</text>
+    <text x="95" y="215">F</text>
+    <text x="55" y="261">E</text>
+  </g>
+  <text x="167" y="92" font-size="8.5" fill="#4A6B82">R</text>
+  <text x="168" y="138" font-size="8.5" fill="#4A6B82">L</text>
+  <text x="241" y="138" font-size="8.5" fill="#4A6B82">R</text>
+  <text x="113" y="185" font-size="8.5" fill="#4A6B82">L</text>
+  <text x="68" y="232" font-size="8.5" fill="#4A6B82">L</text>
+
+  <!-- Right Panel: Alternative BST (Duplicates in Right Subtree >=) -->
+  <rect x="338" y="8" width="334" height="278" rx="5" fill="#FFFFFF" stroke="#BBC7D2" stroke-width="1"/>
+  <text x="505" y="28" font-size="11" font-weight="700" fill="#173D57" text-anchor="middle">Alternative: Duplicates Placed Right (&gt;=)</text>
+  <text x="505" y="42" font-size="9" fill="#4A5C6D" text-anchor="middle">Amber nodes denote duplicate insertions (E, N, C, E)</text>
+
+  <!-- Edges (Right panel) -->
+  <line x1="450" y1="68" x2="555" y2="104" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="555" y1="104" x2="495" y2="140" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="555" y1="104" x2="625" y2="140" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="495" y1="140" x2="440" y2="176" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="495" y1="140" x2="545" y2="176" stroke="#C05621" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="440" y1="176" x2="395" y2="212" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="395" y1="212" x2="365" y2="248" stroke="#C05621" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="395" y1="212" x2="430" y2="248" stroke="#C05621" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="430" y1="248" x2="468" y2="270" stroke="#C05621" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+  <!-- Primary Nodes (Right panel) -->
+  <g fill="#E6EEF5" stroke="#173D57" stroke-width="1.5">
+    <circle cx="450" cy="68" r="13"/>
+    <circle cx="555" cy="104" r="13"/>
+    <circle cx="495" cy="140" r="13"/>
+    <circle cx="625" cy="140" r="13"/>
+    <circle cx="440" cy="176" r="13"/>
+    <circle cx="395" cy="212" r="13"/>
+  </g>
+  <!-- Duplicate Nodes (Right panel) -->
+  <g fill="#FDEBD0" stroke="#C05621" stroke-width="1.5">
+    <circle cx="545" cy="176" r="13"/>
+    <circle cx="365" cy="248" r="13"/>
+    <circle cx="430" cy="248" r="13"/>
+    <circle cx="468" cy="270" r="13"/>
+  </g>
+  <g font-size="11" font-weight="700" fill="#173D57" text-anchor="middle">
+    <text x="450" y="72">C</text>
+    <text x="555" y="108">O</text>
+    <text x="495" y="144">N</text>
+    <text x="625" y="144">R</text>
+    <text x="440" y="180">F</text>
+    <text x="395" y="216">E</text>
+  </g>
+  <g font-size="11" font-weight="700" fill="#9C4221" text-anchor="middle">
+    <text x="545" y="180">N</text>
+    <text x="365" y="252">C</text>
+    <text x="430" y="252">E</text>
+    <text x="468" y="274">E</text>
+  </g>
+</svg>
+</div>
+
+<p class="caption">Figure 3. Binary Search Tree constructed from <code>C, O, N, F, E, R, E, N, C, E</code> under the strict unique key definition (left) and the alternative right subtree duplicate convention (right).</p>
+<hr />
+<h3>(c) Resulting Binary Trees from ADT Operations (6 Marks)</h3>
+<p>Tracing the given Binary Tree ADT statements sequentially produces <code>treeB</code>, <code>treeA</code>, and the combined tree <code>myTree</code>:</p>
+<ol>
+<li>
+<p><strong>Construction of <code>treeB</code>:</strong> Executing <code>treeB.setRootData(9)</code> sets the root of <code>treeB</code> to <code>9</code>, while <code>treeB.attachLeft(10)</code> and <code>treeB.attachRight(8)</code> attach <code>10</code> as the left child and <code>8</code> as the right child of <code>9</code>. Next, <code>treeB.getLeftSubTree().attachLeft(2)</code> attaches <code>2</code> as the left child of <code>10</code> (leaving the right child of <code>10</code> empty), and <code>treeB.getLeftSubTree().getLeftSubTree().attachLeft(5)</code> together with <code>...attachRight(3)</code> attach <code>5</code> (left) and <code>3</code> (right) as children of <code>2</code>. Finally, <code>treeB.getRightSubTree().attachLeft(6)</code> and <code>...attachRight(7)</code> attach <code>6</code> (left) and <code>7</code> (right) as children of <code>8</code>.</p>
+</li>
+<li>
+<p><strong>Construction of <code>treeA</code>:</strong> Executing <code>treeA.setRootData(1)</code> sets the root of <code>treeA</code> to <code>1</code>, and <code>treeA.attachLeft(2)</code> together with <code>treeA.attachRight(3)</code> attach <code>2</code> (left) and <code>3</code> (right) as children of <code>1</code>.</p>
+</li>
+<li>
+<p><strong>Construction of <code>myTree</code>:</strong> Executing <code>BinaryTree myTree(4, treeA, treeB)</code> creates a new root node <code>4</code> with <code>treeA</code> as its left subtree and <code>treeB</code> as its right subtree.</p>
+</li>
+</ol>
+
+<div class="svg-fig">
+<svg viewBox="0 0 680 325" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <!-- Panel 1: treeA -->
+  <rect x="8" y="8" width="142" height="120" rx="5" fill="#FFFFFF" stroke="#BBC7D2" stroke-width="1"/>
+  <text x="79" y="26" font-size="11" font-weight="700" fill="#173D57" text-anchor="middle">treeA</text>
+  <line x1="79" y1="54" x2="46" y2="96" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="79" y1="54" x2="112" y2="96" stroke="#173D57" stroke-width="1.5"/>
+  <g fill="#E6EEF5" stroke="#173D57" stroke-width="1.5">
+    <circle cx="79" cy="54" r="14"/>
+    <circle cx="46" cy="96" r="14"/>
+    <circle cx="112" cy="96" r="14"/>
+  </g>
+  <g font-size="11.5" font-weight="700" fill="#173D57" text-anchor="middle">
+    <text x="79" y="58">1</text>
+    <text x="46" y="100">2</text>
+    <text x="112" y="100">3</text>
+  </g>
+
+  <!-- Panel 2: treeB -->
+  <rect x="8" y="138" width="242" height="178" rx="5" fill="#FFFFFF" stroke="#BBC7D2" stroke-width="1"/>
+  <text x="129" y="156" font-size="11" font-weight="700" fill="#173D57" text-anchor="middle">treeB</text>
+  <line x1="138" y1="180" x2="86" y2="216" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="138" y1="180" x2="190" y2="216" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="86" y1="216" x2="54" y2="254" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="54" y1="254" x2="32" y2="292" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="54" y1="254" x2="76" y2="292" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="190" y1="216" x2="162" y2="254" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="190" y1="216" x2="218" y2="254" stroke="#173D57" stroke-width="1.5"/>
+  <g fill="#E6EEF5" stroke="#173D57" stroke-width="1.5">
+    <circle cx="138" cy="180" r="13"/>
+    <circle cx="86" cy="216" r="13"/>
+    <circle cx="190" cy="216" r="13"/>
+    <circle cx="54" cy="254" r="13"/>
+    <circle cx="32" cy="292" r="13"/>
+    <circle cx="76" cy="292" r="13"/>
+    <circle cx="162" cy="254" r="13"/>
+    <circle cx="218" cy="254" r="13"/>
+  </g>
+  <g font-size="10.5" font-weight="700" fill="#173D57" text-anchor="middle">
+    <text x="138" y="184">9</text>
+    <text x="86" y="220">10</text>
+    <text x="190" y="220">8</text>
+    <text x="54" y="258">2</text>
+    <text x="32" y="296">5</text>
+    <text x="76" y="296">3</text>
+    <text x="162" y="258">6</text>
+    <text x="218" y="258">7</text>
+  </g>
+
+  <!-- Panel 3: myTree (combined) -->
+  <rect x="262" y="8" width="410" height="308" rx="5" fill="#FFFFFF" stroke="#173D57" stroke-width="1.3"/>
+  <text x="467" y="28" font-size="12" font-weight="700" fill="#173D57" text-anchor="middle">myTree (4, treeA, treeB)</text>
+
+  <!-- Subtle subtree highlights -->
+  <rect x="278" y="86" width="128" height="92" rx="6" fill="#F7F9FC" stroke="#BBC7D2" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="342" y="172" font-size="9" font-weight="700" fill="#4A6B82" text-anchor="middle">left subtree: treeA</text>
+  <rect x="418" y="86" width="242" height="218" rx="6" fill="#F7F9FC" stroke="#BBC7D2" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="598" y="295" font-size="9" font-weight="700" fill="#4A6B82" text-anchor="middle">right subtree: treeB</text>
+
+  <!-- Root 4 edges -->
+  <line x1="450" y1="60" x2="342" y2="108" stroke="#173D57" stroke-width="1.8"/>
+  <line x1="450" y1="60" x2="544" y2="108" stroke="#173D57" stroke-width="1.8"/>
+
+  <!-- treeA edges inside myTree -->
+  <line x1="342" y1="108" x2="306" y2="148" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="342" y1="108" x2="378" y2="148" stroke="#173D57" stroke-width="1.5"/>
+
+  <!-- treeB edges inside myTree -->
+  <line x1="544" y1="108" x2="490" y2="152" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="544" y1="108" x2="598" y2="152" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="490" y1="152" x2="458" y2="200" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="458" y1="200" x2="434" y2="248" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="458" y1="200" x2="482" y2="248" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="598" y1="152" x2="566" y2="200" stroke="#173D57" stroke-width="1.5"/>
+  <line x1="598" y1="152" x2="630" y2="200" stroke="#173D57" stroke-width="1.5"/>
+
+  <!-- Root 4 -->
+  <circle cx="450" cy="60" r="16" fill="#173D57" stroke="#173D57" stroke-width="1.6"/>
+  <text x="450" y="65" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+
+  <!-- treeA nodes -->
+  <g fill="#E6EEF5" stroke="#173D57" stroke-width="1.5">
+    <circle cx="342" cy="108" r="14"/>
+    <circle cx="306" cy="148" r="14"/>
+    <circle cx="378" cy="148" r="14"/>
+  </g>
+  <g font-size="11.5" font-weight="700" fill="#173D57" text-anchor="middle">
+    <text x="342" y="112">1</text>
+    <text x="306" y="152">2</text>
+    <text x="378" y="152">3</text>
+  </g>
+
+  <!-- treeB nodes -->
+  <g fill="#E6EEF5" stroke="#173D57" stroke-width="1.5">
+    <circle cx="544" cy="108" r="14"/>
+    <circle cx="490" cy="152" r="14"/>
+    <circle cx="598" cy="152" r="14"/>
+    <circle cx="458" cy="200" r="14"/>
+    <circle cx="434" cy="248" r="14"/>
+    <circle cx="482" cy="248" r="14"/>
+    <circle cx="566" cy="200" r="14"/>
+    <circle cx="630" cy="200" r="14"/>
+  </g>
+  <g font-size="11" font-weight="700" fill="#173D57" text-anchor="middle">
+    <text x="544" y="112">9</text>
+    <text x="490" y="156">10</text>
+    <text x="598" y="156">8</text>
+    <text x="458" y="204">2</text>
+    <text x="434" y="252">5</text>
+    <text x="482" y="252">3</text>
+    <text x="566" y="204">6</text>
+    <text x="630" y="204">7</text>
+  </g>
+</svg>
+</div>
+
+<p class="caption">Figure 4. Resulting binary trees <code>treeA</code>, <code>treeB</code>, and the final combined binary tree <code>myTree</code>.</p>
+<hr />
+<h3>(d) Preorder, Inorder, and Postorder Traversals of Figure 2 (9 Marks)</h3>
+<p>From Figure 2, the binary tree consists of 9 nodes structured as follows: root <code>U</code> has left child <code>S</code> (with left child <code>R</code> and right child <code>T</code>) and right child <code>V</code> (whose right child is <code>W</code>, whose left child is <code>X</code>, whose right child is <code>Y</code>, whose left child is <code>Z</code>).</p>
+<ol>
+<li>
+<p><strong>Preorder Traversal (Root, Left, Right):</strong> Visit root <code>U</code>, then traverse the left subtree rooted at <code>S</code> (<code>S</code>, <code>R</code>, <code>T</code>), and finally traverse the right subtree rooted at <code>V</code> (<code>V</code>, right to <code>W</code>, left to <code>X</code>, right to <code>Y</code>, left to <code>Z</code>).<br />
+<strong>Preorder Sequence:</strong> <strong><code>U, S, R, T, V, W, X, Y, Z</code></strong></p>
+</li>
+<li>
+<p><strong>Inorder Traversal (Left, Root, Right):</strong> Traverse the left subtree rooted at <code>S</code> (<code>R</code>, <code>S</code>, <code>T</code>), visit root <code>U</code>, and then traverse the right subtree rooted at <code>V</code> (empty left child, visit <code>V</code>, move right to <code>W</code>, traverse left subtree <code>X</code> as <code>X</code>, <code>Z</code>, <code>Y</code>, and finally visit <code>W</code>).<br />
+<strong>Inorder Sequence:</strong> <strong><code>R, S, T, U, V, X, Z, Y, W</code></strong></p>
+</li>
+<li>
+<p><strong>Postorder Traversal (Left, Right, Root):</strong> Traverse the left subtree rooted at <code>S</code> (<code>R</code>, <code>T</code>, <code>S</code>), then descend the right subtree through <code>V -&gt; W -&gt; X -&gt; Y -&gt; Z</code> and visit bottom up as <code>Z</code>, <code>Y</code>, <code>X</code>, <code>W</code>, <code>V</code>, before finally visiting root <code>U</code>.<br />
+<strong>Postorder Sequence:</strong> <strong><code>R, T, S, Z, Y, X, W, V, U</code></strong></p>
+</li>
+</ol>
+<hr /></div>
+<div class="report-section section-break"><h2>Question 4 (25 Marks)</h2>
+<p><em>Observation on Figure 3:</em> Although the printed caption of Figure 3 reads "Undirected Graph", every edge in the diagram is explicitly drawn with a directional red arrowhead, defining a <strong>directed graph</strong> with 9 vertices <span class="math">{A, B, C, D, E, F, G, H, I}</span> and 11 directed edges: <span class="math">(A, B)</span>, <span class="math">(B, C)</span>, <span class="math">(C, D)</span>, <span class="math">(C, E)</span>, <span class="math">(C, F)</span>, <span class="math">(D, G)</span>, <span class="math">(E, H)</span>, <span class="math">(E, I)</span>, <span class="math">(H, D)</span>, <span class="math">(H, G)</span>, and <span class="math">(H, I)</span>. The primary solutions below follow the directed edges depicted in the figure (where row indicates source vertex and column indicates destination vertex). For completeness, the corresponding undirected interpretation is noted alongside each part.</p>
+<h3>(a) Adjacency Matrix Representation (10 Marks)</h3>
+<p>In the <span class="math">9 &times; 9</span> adjacency matrix <span class="math">M</span> below, entry <span class="math">M[u][v] = 1</span> if a directed edge exists from vertex <span class="math">u</span> (row) to vertex <span class="math">v</span> (column), and <span class="math">0</span> otherwise.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">From \ To</th>
+<th style="text-align: center;"><strong>A</strong></th>
+<th style="text-align: center;"><strong>B</strong></th>
+<th style="text-align: center;"><strong>C</strong></th>
+<th style="text-align: center;"><strong>D</strong></th>
+<th style="text-align: center;"><strong>E</strong></th>
+<th style="text-align: center;"><strong>F</strong></th>
+<th style="text-align: center;"><strong>G</strong></th>
+<th style="text-align: center;"><strong>H</strong></th>
+<th style="text-align: center;"><strong>I</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>D</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>E</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>F</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>G</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>H</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>I</strong></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p class="caption">Table 4. Adjacency matrix for the directed graph shown in Figure 3 (11 directed edges).</p>
+<p><em>(Note: If the arrowheads are disregarded and the graph is treated strictly as undirected per the caption, the matrix becomes symmetric by also setting <span class="math">M[B][A]</span>, <span class="math">M[C][B]</span>, <span class="math">M[D][C]</span>, <span class="math">M[E][C]</span>, <span class="math">M[F][C]</span>, <span class="math">M[G][D]</span>, <span class="math">M[H][E]</span>, <span class="math">M[I][E]</span>, <span class="math">M[D][H]</span>, <span class="math">M[G][H]</span>, and <span class="math">M[I][H]</span> to <code>1</code>, giving 22 nonzero entries.)</em></p>
+<hr />
+<h3>(b) Iterative Depth-First Search (DFS) and Breadth-First Search (BFS) from Vertex A (15 Marks)</h3>
+<p>Both traversals follow the standard iterative algorithms using a <strong>stack</strong> for DFS and a <strong>queue</strong> for BFS, selecting unvisited adjacent vertices in <strong>alphabetical order</strong> whenever multiple unvisited neighbours are available.</p>
+<h4>1. Iterative Depth-First Search (DFS) Using a Stack</h4>
+<p>In the iterative stack based DFS algorithm, the starting vertex <code>A</code> is pushed onto the stack and marked visited. At each iteration, if the vertex on top of the stack has an unvisited adjacent vertex, the alphabetically smallest such neighbour is pushed onto the stack and marked visited immediately; if no unvisited neighbours remain, the top vertex is popped to backtrack.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;">Stack (Bottom to Top)</th>
+<th style="text-align: left;">Visited Sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Push <code>A</code>, mark <code>A</code> visited</td>
+<td style="text-align: left;"><code>A</code></td>
+<td style="text-align: left;"><code>A</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Top <code>A</code> <span class="math">&rarr;</span> push &amp; visit <code>B</code></td>
+<td style="text-align: left;"><code>A, B</code></td>
+<td style="text-align: left;"><code>A, B</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Top <code>B</code> <span class="math">&rarr;</span> push &amp; visit <code>C</code></td>
+<td style="text-align: left;"><code>A, B, C</code></td>
+<td style="text-align: left;"><code>A, B, C</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Top <code>C</code> (unvisited: <code>D, E, F</code>) <span class="math">&rarr;</span> push &amp; visit <code>D</code></td>
+<td style="text-align: left;"><code>A, B, C, D</code></td>
+<td style="text-align: left;"><code>A, B, C, D</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Top <code>D</code> (unvisited: <code>G</code>) <span class="math">&rarr;</span> push &amp; visit <code>G</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Top <code>G</code> has no unvisited neighbours <span class="math">&rarr;</span> pop <code>G</code></td>
+<td style="text-align: left;"><code>A, B, C, D</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Top <code>D</code> has no unvisited neighbours <span class="math">&rarr;</span> pop <code>D</code></td>
+<td style="text-align: left;"><code>A, B, C</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Top <code>C</code> (unvisited: <code>E, F</code>) <span class="math">&rarr;</span> push &amp; visit <code>E</code></td>
+<td style="text-align: left;"><code>A, B, C, E</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Top <code>E</code> (unvisited: <code>H, I</code>) <span class="math">&rarr;</span> push &amp; visit <code>H</code></td>
+<td style="text-align: left;"><code>A, B, C, E, H</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Top <code>H</code> (unvisited: <code>I</code>; <code>D, G</code> visited) <span class="math">&rarr;</span> push &amp; visit <code>I</code></td>
+<td style="text-align: left;"><code>A, B, C, E, H, I</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Top <code>I</code> has no unvisited neighbours <span class="math">&rarr;</span> pop <code>I</code></td>
+<td style="text-align: left;"><code>A, B, C, E, H</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">Top <code>H</code> has no unvisited neighbours <span class="math">&rarr;</span> pop <code>H</code></td>
+<td style="text-align: left;"><code>A, B, C, E</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">Top <code>E</code> has no unvisited neighbours <span class="math">&rarr;</span> pop <code>E</code></td>
+<td style="text-align: left;"><code>A, B, C</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Top <code>C</code> (unvisited: <code>F</code>) <span class="math">&rarr;</span> push &amp; visit <code>F</code></td>
+<td style="text-align: left;"><code>A, B, C, F</code></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H, I, F</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">Pop <code>F</code>, then <code>C</code>, then <code>B</code>, then <code>A</code> (backtrack until empty)</td>
+<td style="text-align: left;"><em>(empty)</em></td>
+<td style="text-align: left;"><code>A, B, C, D, G, E, H, I, F</code></td>
+</tr>
+</tbody>
+</table>
+<p class="caption">Table 5. Iterative DFS trace starting from vertex <code>A</code> on Figure 3.</p>
+<p><strong>DFS Traversal Order (Directed):</strong> <strong><code>A, B, C, D, G, E, H, I, F</code></strong><br />
+<em>(Under the undirected interpretation, vertex <code>G</code> connects back to <code>H</code>, <code>H</code> to <code>E</code>, and <code>E</code> to <code>I</code>, yielding </em><em><code>A, B, C, D, G, H, E, I, F</code></em><em>.)</em></p>
+<h4>2. Iterative Breadth-First Search (BFS) Using a Queue</h4>
+<p>In the iterative queue based BFS algorithm, vertex <code>A</code> is enqueued and marked visited. In each step, the front vertex <code>w</code> is dequeued, and all unvisited vertices adjacent to <code>w</code> are marked visited and enqueued in alphabetical order.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;">Queue (Front to Rear)</th>
+<th style="text-align: left;">Visited Sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Enqueue <code>A</code>, mark <code>A</code> visited</td>
+<td style="text-align: left;"><code>A</code></td>
+<td style="text-align: left;"><code>A</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Dequeue <code>A</code>; enqueue unvisited neighbour <code>B</code></td>
+<td style="text-align: left;"><code>B</code></td>
+<td style="text-align: left;"><code>A, B</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Dequeue <code>B</code>; enqueue unvisited neighbour <code>C</code></td>
+<td style="text-align: left;"><code>C</code></td>
+<td style="text-align: left;"><code>A, B, C</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Dequeue <code>C</code>; enqueue unvisited neighbours <code>D, E, F</code></td>
+<td style="text-align: left;"><code>D, E, F</code></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Dequeue <code>D</code>; enqueue unvisited neighbour <code>G</code></td>
+<td style="text-align: left;"><code>E, F, G</code></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F, G</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Dequeue <code>E</code>; enqueue unvisited neighbours <code>H, I</code></td>
+<td style="text-align: left;"><code>F, G, H, I</code></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F, G, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Dequeue <code>F</code>; no unvisited neighbours</td>
+<td style="text-align: left;"><code>G, H, I</code></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F, G, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Dequeue <code>G</code>; no unvisited neighbours</td>
+<td style="text-align: left;"><code>H, I</code></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F, G, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Dequeue <code>H</code>; no unvisited neighbours (<code>D, G, I</code> visited)</td>
+<td style="text-align: left;"><code>I</code></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F, G, H, I</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Dequeue <code>I</code>; no unvisited neighbours (queue empty)</td>
+<td style="text-align: left;"><em>(empty)</em></td>
+<td style="text-align: left;"><code>A, B, C, D, E, F, G, H, I</code></td>
+</tr>
+</tbody>
+</table>
+<p class="caption">Table 6. Iterative BFS trace starting from vertex <code>A</code> on Figure 3.</p>
+<p><strong>BFS Traversal Order:</strong> <strong><code>A, B, C, D, E, F, G, H, I</code></strong><br />
+<em>(Both the directed and undirected interpretations produce the identical BFS visitation sequence <code>A, B, C, D, E, F, G, H, I</code>; in the undirected case, <code>H</code> is discovered one step earlier when dequeuing <code>D</code> instead of <code>E</code>, while the overall visitation order remains unchanged.)</em></p></div>
+</body>
+</html>
