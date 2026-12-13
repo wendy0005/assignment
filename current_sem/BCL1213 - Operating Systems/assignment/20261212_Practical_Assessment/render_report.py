@@ -52,6 +52,7 @@ h1 {
   line-height: 1.22;
   border-bottom: 1px solid #B8C7D3;
   padding-bottom: 2.2mm;
+  break-after: avoid;
 }
 h2 {
   font-size: 12.5pt;
@@ -80,30 +81,31 @@ table {
   break-inside: avoid;
 }
 thead th {
-  background: #173D57;
-  color: #FFFFFF;
+  background: #FFFFFF;
+  color: #173D57;
   font-weight: bold;
   text-align: left;
   padding: 2.2mm 2.8mm;
-  border: 1px solid #173D57;
+  border: 1px solid #C6D2DC;
+  border-bottom: 2px solid #173D57;
 }
 tbody td {
   padding: 2mm 2.8mm;
   border: 1px solid #C6D2DC;
   vertical-align: top;
 }
-tbody tr:nth-child(even) { background: #F7F9FC; }
+tbody tr:nth-child(even) { background: #FFFFFF; }
 code {
   font-family: "Menlo", "Consolas", monospace;
   font-size: 9.4pt;
-  background: #F1F5F9;
-  padding: 0.4mm 1.2mm;
+  background: transparent;
+  padding: 0.2mm 0.8mm;
   border-radius: 3px;
   color: #173D57;
 }
 pre {
-  background: #F7F9FC;
-  border: 1px solid #BBC7D2;
+  background: #FFFFFF;
+  border: 1px solid #C6D2DC;
   border-radius: 6px;
   padding: 2.8mm 3.4mm;
   margin: 2.5mm 0 3.5mm;
@@ -116,8 +118,8 @@ pre {
 }
 pre code { background: transparent; padding: 0; color: #202A34; font-size: 8.6pt; }
 .figure-card {
-  background: #F7F9FC;
-  border: 1px solid #BBC7D2;
+  background: #FFFFFF;
+  border: 1px solid #D0D7DE;
   border-radius: 8px;
   padding: 2.6mm;
   margin: 2.5mm 0 3.5mm;
@@ -157,8 +159,8 @@ p.table-caption {
   text-align: left;
 }
 .mermaid {
-  background: #F7F9FC;
-  border: 1px solid #BBC7D2;
+  background: #FFFFFF;
+  border: 1px solid #D0D7DE;
   border-radius: 8px;
   padding: 8px;
   margin: 3mm 0 3.5mm;
@@ -167,8 +169,8 @@ p.table-caption {
 }
 .mermaid svg { max-width: 100%; height: auto; }
 .decl-box {
-  background: #F7F9FC;
-  border: 1px solid #BBC7D2;
+  background: #FFFFFF;
+  border: 1px solid #D0D7DE;
   border-radius: 8px;
   padding: 4.5mm 5.5mm;
   margin: 4mm 0;
@@ -194,7 +196,7 @@ document = f"""<!doctype html>
     startOnLoad: true,
     theme: 'base',
     themeVariables: {{
-      primaryColor: '#F7F9FC',
+      primaryColor: '#FFFFFF',
       primaryTextColor: '#173D57',
       primaryBorderColor: '#173D57',
       lineColor: '#5B6C7B',
