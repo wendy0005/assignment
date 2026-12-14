@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="../"><title>Multithreaded Task Processing System</title><style>
+body { font: 11pt/1.5 Arial, sans-serif; color: #202A34; margin: 0; }
+h1, h2, a { color: #173D57; }
+h1 { font-size: 34pt; line-height: 1.12; max-width: 150mm; margin: 48mm 0 5mm; }
+h2 { font-size: 17pt; line-height: 1.25; margin: 0 0 3.3mm; padding-bottom: 1.3mm;
+     border-bottom: 1px solid #B8C7D3; break-after: avoid; }
+h2:not(:first-child) { margin-top: 5mm; }
+.page-break + h2 { margin-top: 0; }
+p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+.cover-subtitle { font-size: 18pt; color: #416175; }
+.cover-details { margin-top: 20mm; border-top: 1px solid #B8C7D3; padding-top: 5mm; }
+.cover-details p { margin-bottom: 6mm; }
+.page-break { break-before: page; }
+code { font: 0.90em "Courier New", monospace; color: #173D57; }
+figure { margin: 3.4mm auto; border: 1px solid #BBC7D2; background: #F7F9FC;
+         padding: 2.3mm; break-inside: avoid; }
+figure img { display: block; width: 100%; max-height: 74mm; object-fit: contain; }
+figure.wide img { max-height: 56mm; }
+figcaption { margin-top: 1.5mm; color: #425467; font-size: 9pt; line-height: 1.35; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; line-height: 1.35;
+        margin: 3.3mm 0; break-inside: avoid; }
+th, td { border-bottom: 1px solid #D8E1E8; padding: 1.55mm 2mm; vertical-align: top; }
+th { background: #EAF0F5; color: #173D57; text-align: left; }
+td:first-child { min-width: 28mm; }
+tbody tr:nth-child(even) { background: #F7F9FC; }
+.ref { margin: 0 0 4mm; padding-left: 7mm; text-indent: -7mm; overflow-wrap: anywhere; }
+</style></head><body><h1>Multithreaded Task Processing System</h1>
+<div class="cover-subtitle">Implementation, debugging and performance report</div>
+
+<div class="cover-details">
+<p><strong>Final Assessment</strong><br>BCL1333 System Fundamentals<br>September to December 2026</p>
+<p><strong>Chan Jing Yi</strong><br>Student ID&nbsp; SUOL2500321</p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>1. Introduction</h2>
+<p>The Multithreaded Task Processing System simulates two workers completing operations in the same Java process. Each operation adds one to a shared counter, so two workers assigned 200,000 operations each should report 400,000 completions. Running an unsynchronized version and a synchronized version with the same workload shows whether the count remains correct when the workers update it concurrently and how synchronization affects elapsed time.</p>
+<h2>2. Program Design and Implementation</h2>
+<p><code>Main</code> validates the optional operation count and runs the two versions in sequence. Each version creates one fresh <code>Counter</code> and two named <code>Worker</code> threads that share it. <code>Counter</code> stores the total as a <code>long</code> so that twice the largest positive <code>int</code> input fits. <code>Worker</code> extends <code>Thread</code> and performs one increment per loop iteration, using the method selected for that version. Each version prints its expected count, observed count and elapsed time after both workers finish.</p>
+<figure>
+<img src="report_sources/evidence/final-run.png" alt="IntelliJ Run console with a synchronized result of 400000 and an unsynchronized result of 319633">
+<figcaption>Figure 1. IntelliJ IDEA run with 200,000 operations per worker. The synchronized counter reached 400,000 and the unsynchronized counter recorded 319,633.</figcaption>
+</figure>
+
+<h2>3. Multithreading Explanation</h2>
+<p>A thread is a sequence of execution within a process. The two workers execute the same task independently and can overlap while accessing the same counter. Calling <code>start()</code> schedules each worker to execute its <code>run()</code> method on a separate thread. <code>Main</code> starts both workers before it calls <code>join()</code> on either one. Each <code>join()</code> waits for its worker to terminate, and the Java memory model makes the worker’s actions visible to the main thread after a successful join (Oracle, 2025c, 2025d).</p>
+<div class="page-break"></div>
+
+<h2>4. Error Handling</h2>
+<p>With no argument, the program uses 200,000 operations per worker. It expects at most one command line argument. <code>Integer.parseInt()</code> converts that argument and throws <code>NumberFormatException</code> on text, a decimal fraction or a number outside the signed <code>int</code> range (Oracle, 2025a). A separate check rejects zero and negative values. Each invalid case prints an error before any worker starts.</p>
+<figure class="wide">
+<img src="report_sources/evidence/input.png" alt="Java input parsing, the NumberFormatException handler and the check for a positive repetition count">
+<figcaption>Figure 2. Input validation in <code>Main.main()</code>.</figcaption>
+</figure>
+
+<p>If the main thread is interrupted during a <code>join()</code>, Java throws <code>InterruptedException</code> and clears the main thread’s interrupt status (Oracle, 2025c). The handler interrupts both workers and restores the main thread’s status. Workers check their interrupt flags in the loop condition and exit when they observe cancellation. The failed trial returns before printing any count or timing, and <code>Main</code> skips the second version if the first was cancelled.</p>
+<figure class="wide">
+<img src="report_sources/evidence/interrupt.png" alt="IntelliJ code showing the join calls and interrupt handling">
+<figcaption>Figure 3. Cancellation and interrupt status restoration in <code>Main.runTest()</code>.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Verification input</th>
+<th>Observed behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abc</code>, <code>2.5</code>, <code>2147483648</code></td>
+<td>Positive whole number error</td>
+</tr>
+<tr>
+<td><code>0</code>, <code>-2</code></td>
+<td>Positive operation count error</td>
+</tr>
+<tr>
+<td>Two arguments</td>
+<td>Usage message</td>
+</tr>
+<tr>
+<td>Interrupted main thread</td>
+<td>Cancellation message, restored interrupt status and worker termination</td>
+</tr>
+</tbody>
+</table>
+<div class="page-break"></div>
+
+<h2>5. Debugging Log</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original problem</td>
+<td><code>Worker.run()</code> started the loop index at 1 and used the condition <code>i &lt; repetitions</code>. This allows only <code>repetitions − 1</code> iterations per worker.</td>
+</tr>
+<tr>
+<td>Expected behaviour</td>
+<td>With a program argument of <code>1</code>, each worker should increment once. The expected total is 2.</td>
+</tr>
+<tr>
+<td>Actual behaviour</td>
+<td>Both branches in the original program reported 0. The first comparison evaluated <code>1 &lt; 1</code>, so neither worker entered the loop.</td>
+</tr>
+<tr>
+<td>Debugging method</td>
+<td>Ran the starter code in IntelliJ IDEA with a breakpoint on the loop in <code>Worker.run()</code>. Inspected <code>repetitions = 1</code> in Threads &amp; Variables and the starting index in the editor. Resumed execution and checked the console.</td>
+</tr>
+<tr>
+<td>Correction</td>
+<td>Initialised <code>i</code> to 0 and kept the strict upper bound. With <code>n</code> repetitions, the indices run from 0 through <code>n − 1</code> when the worker is uninterrupted.</td>
+</tr>
+<tr>
+<td>Result after correction</td>
+<td>With the same argument, both versions reported 2. The synchronized version also reported the expected 400,000 in all five full workload trials.</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="report_sources/evidence/starter-breakpoint.png" alt="IntelliJ breakpoint on the original loop and debugger variables showing repetitions equals 1">
+<figcaption>Figure 4. Original loop at the breakpoint and the corresponding Threads &amp; Variables pane.</figcaption>
+</figure>
+
+<figure>
+<img src="report_sources/evidence/starter-result.png" alt="IntelliJ debugger console showing expected result 2 and actual result 0">
+<figcaption>Figure 5. The original program reported zero operations with one operation assigned to each worker.</figcaption>
+</figure>
+
+<div class="page-break"></div>
+
+<h2>6. Synchronization Strategy</h2>
+<p>The shared data is the <code>value</code> field of the single <code>Counter</code> used by both workers in a trial. The statement <code>value++</code> reads the current value, adds one and writes the result. The unsynchronized accesses can occur concurrently. If both workers read 20 before either writes, both compute 21 and store 21. The final value should be 22, so one update is lost. This is a race condition because the result depends on the relative timing of the threads (Oracle, 2025d).</p>
+<p>The <code>synchronized</code> modifier makes the increment method acquire the monitor of its <code>Counter</code> instance. Since both workers use the same instance, only one can carry out the full increment at a time. The lock covers the shared update while the worker loop and thread management remain outside the method. <code>getValue()</code> runs after both joins, when neither worker is changing the counter (Oracle, 2025d).</p>
+<figure>
+<img src="report_sources/evidence/sync.png" alt="Counter class with naive and synchronized increment methods in IntelliJ">
+<figcaption>Figure 6. The instance monitor protects the increment in <code>incrementSynchronized()</code>.</figcaption>
+</figure>
+
+<p>A small workload can allow the naive branch to reach the expected total, as the corrected one operation run did. That result depends on the execution order. The larger trials exposed lost updates in the naive branch and produced the same correct total in the synchronized branch.</p>
+<div class="page-break"></div>
+
+<h2>7. Performance Measurement and Results</h2>
+<p>Five paired runs were performed on an Apple M5 with OpenJDK 25.0.1. A fresh Java process ran both versions for each trial, in the same order, with 200,000 operations per worker and 400,000 expected per version. <code>System.nanoTime()</code> was sampled immediately before both <code>start()</code> calls and after both <code>join()</code> calls. The difference was divided by 1,000,000 to convert nanoseconds to milliseconds. The timed interval includes worker startup, execution and joining. Counter construction and result printing occur outside it (Oracle, 2025b).</p>
+<table>
+<thead>
+<tr>
+<th>Trial</th>
+<th style="text-align: right;">Without sync (ms)</th>
+<th style="text-align: right;">Count</th>
+<th style="text-align: right;">With sync (ms)</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">8.367167</td>
+<td style="text-align: right;">352,338</td>
+<td style="text-align: right;">12.059958</td>
+<td style="text-align: right;">400,000</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">13.718708</td>
+<td style="text-align: right;">255,682</td>
+<td style="text-align: right;">29.697084</td>
+<td style="text-align: right;">400,000</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">12.882584</td>
+<td style="text-align: right;">266,946</td>
+<td style="text-align: right;">53.239250</td>
+<td style="text-align: right;">400,000</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">9.654584</td>
+<td style="text-align: right;">303,567</td>
+<td style="text-align: right;">26.463000</td>
+<td style="text-align: right;">400,000</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">14.479375</td>
+<td style="text-align: right;">256,304</td>
+<td style="text-align: right;">32.753875</td>
+<td style="text-align: right;">400,000</td>
+</tr>
+<tr>
+<td>Mean time</td>
+<td style="text-align: right;"><strong>11.820484</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>30.842633</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>The mean was calculated as 59.102418 ÷ 5 = 11.820484 ms without synchronization and 154.213167 ÷ 5 = 30.842633 ms with synchronization, after rounding to six decimal places.</p>
+<p>The synchronized branch averaged about 2.61 times the elapsed time of the naive branch and produced the correct count in all five trials. The naive branch lost between 47,662 and 144,318 updates. Acquiring and releasing the monitor for each update and waiting for the monitor when contended can add time. The trials also include thread scheduling and JVM warmup effects within the measured work, such as runtime compilation. Since the naive branch always ran first and there were five trials, the observed ratio describes this experiment.</p>
+<h2>8. Conclusion</h2>
+<p>The boundary test exposed the loop defect, and the corrected loop handled an assignment of one operation per worker. Input validation rejected malformed and nonpositive values, and interruption cancelled an incomplete trial. At the full workload, protecting the counter with an instance monitor preserved all 400,000 operations on every run. For this shared counter, the additional elapsed time accompanied a consistent, correct result.</p>
+<div class="page-break"></div>
+
+<h2>9. References</h2>
+<p class="ref">Oracle. (2025a). <em>Integer (Java SE 25 &amp; JDK 25).</em> <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html">https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html</a></p>
+
+<p class="ref">Oracle. (2025b). <em>System (Java SE 25 &amp; JDK 25).</em> <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html">https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.html</a></p>
+
+<p class="ref">Oracle. (2025c). <em>Thread (Java SE 25 &amp; JDK 25).</em> <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html">https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Thread.html</a></p>
+
+<p class="ref">Oracle. (2025d). <em>The Java language specification, Java SE 25 edition. Chapter 17, Threads and locks.</em> <a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html">https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html</a></p></body></html>

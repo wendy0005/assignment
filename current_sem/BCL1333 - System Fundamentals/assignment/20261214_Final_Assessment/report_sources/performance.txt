@@ -1,0 +1,82 @@
+openjdk version "25.0.1" 2025-10-21
+OpenJDK Runtime Environment (build 25.0.1+8-27)
+OpenJDK 64-Bit Server VM (build 25.0.1+8-27, mixed mode, sharing)
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Apple M5
+
+Trial 1
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 200000
+
+Without Synchronization
+Expected result: 400000
+Actual result: 352338
+Execution time: 8.367167 ms
+
+With Synchronization
+Expected result: 400000
+Actual result: 400000
+Execution time: 12.059958 ms
+
+Trial 2
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 200000
+
+Without Synchronization
+Expected result: 400000
+Actual result: 255682
+Execution time: 13.718708 ms
+
+With Synchronization
+Expected result: 400000
+Actual result: 400000
+Execution time: 29.697084 ms
+
+Trial 3
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 200000
+
+Without Synchronization
+Expected result: 400000
+Actual result: 266946
+Execution time: 12.882584 ms
+
+With Synchronization
+Expected result: 400000
+Actual result: 400000
+Execution time: 53.239250 ms
+
+Trial 4
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 200000
+
+Without Synchronization
+Expected result: 400000
+Actual result: 303567
+Execution time: 9.654584 ms
+
+With Synchronization
+Expected result: 400000
+Actual result: 400000
+Execution time: 26.463000 ms
+
+Trial 5
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 200000
+
+Without Synchronization
+Expected result: 400000
+Actual result: 256304
+Execution time: 14.479375 ms
+
+With Synchronization
+Expected result: 400000
+Actual result: 400000
+Execution time: 32.753875 ms

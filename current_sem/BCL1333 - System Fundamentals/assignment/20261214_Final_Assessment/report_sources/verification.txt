@@ -1,0 +1,38 @@
+
+Input: abc
+Invalid input. Enter a positive whole number within the int range.
+
+Input: 2.5
+Invalid input. Enter a positive whole number within the int range.
+
+Input: 2147483648
+Invalid input. Enter a positive whole number within the int range.
+
+Input: 0
+Number of operations must be positive.
+
+Input: -2
+Number of operations must be positive.
+
+Input: 1
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 1
+
+Without Synchronization
+Expected result: 2
+Actual result: 2
+Execution time: 0.093583 ms
+
+With Synchronization
+Expected result: 2
+Actual result: 2
+Execution time: 0.147208 ms
+Usage: java Main [operations per worker]
+
+Cancellation check
+MULTITHREADED TASK PROCESSING SYSTEM
+------------------------------------
+Operations per worker: 100000000
+Main thread interrupted. Trial cancelled.
+Verified restored interrupt status and worker termination

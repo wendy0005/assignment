@@ -135,8 +135,10 @@ css += """
 .cover .cover-top, .cover .cover-main { text-align: center; }
 .cover .cover-top p, .cover .cover-main p { text-align: center; }
 .cover .cover-main { border: none; padding: 0; margin-bottom: 12mm; }
-.cover .decl-table td { height: 28px; }
-.cover .review-label { margin-top: 9mm; text-align: center; font-size: 10pt; }
+.cover .cover-logo { display: block; height: 24mm; width: auto; margin: 0 auto 8mm; }
+.cover .cover-top .programme { margin-bottom: 12mm; }
+.cover .decl-table td { height: 28px; vertical-align: middle; }
+.cover .sig { font-family: "Snell Roundhand", "Brush Script MT", "Apple Chancery", Georgia, serif; font-style: italic; font-size: 13.5pt; color: #173D57; }
 .evidence-shot { display: block; margin: 4pt auto 7pt; max-width: 100%; max-height: 92mm; border: 1px solid #BBC7D2; }
 a { color: #173D57; overflow-wrap: anywhere; }
 #page-7 th:nth-child(1) { width: 17%; }
@@ -145,8 +147,11 @@ a { color: #173D57; overflow-wrap: anywhere; }
 #page-7 th:nth-child(5) { width: 12%; }
 """
 
-cover = """
+logo_b64 = base64.b64encode((SRC / "segi_logo.png").read_bytes()).decode()
+
+cover = f"""
 <div class="cover-top">
+  <img class="cover-logo" src="data:image/png;base64,{logo_b64}" alt="SEGi University">
   <p class="faculty">FACULTY OF ENGINEERING, BUILT ENVIRONMENT, AND INFORMATION TECHNOLOGY (FOEBEIT)</p>
   <p class="programme">BACHELOR IN COMPUTER SCIENCE - ODL</p>
 </div>
@@ -161,13 +166,12 @@ cover = """
   <table class="decl-table">
     <thead><tr><th>No.</th><th>Student Full Name</th><th>Student ID</th><th>Signature</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Chan Jing Yi</td><td>SUOL2500321</td><td></td></tr>
+      <tr><td>1</td><td>Chan Jing Yi</td><td>SUOL2500321</td><td><span class="sig">Chan Jing Yi</span></td></tr>
       <tr><td>2</td><td></td><td></td><td></td></tr>
       <tr><td>3</td><td></td><td></td><td></td></tr>
       <tr><td>4</td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
-  <p class="review-label">Working draft for student review</p>
 </div>
 """
 
@@ -243,7 +247,7 @@ html_path = SRC / f"{BASE}.html"
 pdf_path = ROOT / f"{BASE}.pdf"
 html_path.write_text(html_doc, encoding="utf-8")
 (ROOT / f"{BASE}.md").write_text(
-    "# BCL1333 System Fundamentals Assignment 40%\n\nChan Jing Yi · SUOL2500321\n\nWorking draft for student review\n\n"
+    "# BCL1333 System Fundamentals Assignment 40%\n\nChan Jing Yi · SUOL2500321\n\n"
     + criteria + "\n" + main.replace("{{EVIDENCE}}", evidence_md),
     encoding="utf-8",
 )

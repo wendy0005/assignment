@@ -2,8 +2,6 @@
 
 Chan Jing Yi · SUOL2500321
 
-Working draft for student review
-
 # Assessment Criteria from the Brief
 
 The table reproduces the criterion titles and marks published in the assignment brief. The SPARK assignment entry did not provide a separate rubric.
@@ -74,7 +72,7 @@ For a batch of n images, sequential time is Tₛ = 50 + 100n ms. Parallel time i
 | 100 | 10,050 | 2,715 | 3.70× |
 | 1,000 | 100,050 | 26,340 | 3.80× |
 
-The speedup changes as the workload grows. A single image leaves three workers idle, and starting the pool adds 45 ms to elapsed time under the model. At 100 images the fixed costs account for a smaller share of the total, so the speedup reaches 3.70×. It approaches 400 / 105 ≈ 3.81 for large workloads in this model. Real gains may level off sooner as I/O and memory contention increase.
+The speedup changes as the workload grows. A single image leaves three workers idle. The model adds 40 ms for starting and dispatching the pool and 5 ms in per-wave overhead, so parallel execution takes 45 ms longer. At 100 images the fixed costs account for a smaller share of the total, so the speedup reaches 3.70×. It approaches 400 / 105 ≈ 3.81 for large workloads in this model. Real gains may level off sooner as I/O and memory contention increase.
 
 ## 1.4 Limitations and Recommendation
 
@@ -204,11 +202,11 @@ Figure 4. Seven test cases in the IntelliJ IDEA terminal.
 
 ## AI Use Declaration
 
-ChatGPT provided guidance on mapping the brief to the report, checking the timing calculations, diagnosing the Java starter code, planning tests, and editing the report. The working draft contains suggested wording and a Java example for student review, modification and verification before submission.
+ChatGPT helped draft and edit the three task sections, calculate the hypothetical timing comparison, and structure the theoretical VM comparison. It diagnosed the supplied Java starter code, provided the revised Java example, and assisted with designing and running seven tests in IntelliJ IDEA. I have reviewed, modified, and verified the report and Java code before submission.
 
 ## References
 
-Amdahl, G.M. (1967) 'Validity of the single processor approach to achieving large scale computing capabilities', *Proceedings of the April 18–20, 1967, Spring Joint Computer Conference*, pp. 483–485. Available at: [CMU archival PDF](https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf).
+Amdahl, G.M. (1967) 'Validity of the single processor approach to achieving large scale computing capabilities', *Proceedings of the April 18–20, 1967, Spring Joint Computer Conference*, pp. 483–485. Available at: [https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf](https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf) (Accessed: 14 December 2026).
 
 IBM (2024) *What is parallel computing?* Available at: [https://www.ibm.com/think/topics/parallel-computing](https://www.ibm.com/think/topics/parallel-computing) (Accessed: 14 December 2026).
 
