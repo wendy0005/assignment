@@ -199,8 +199,8 @@ main = main.replace("{{JAVA_SOURCE}}", f"```java\n{java}\n```")
 main = main.replace("{{TEST_RESULTS}}", table(results))
 
 evidence_specs = [
-    ("idea_debug.png", "Figure 3. Starter-code compilation diagnostic and fractional division in IntelliJ IDEA."),
-    ("idea_errors.png", "Figure 4. Division by zero and invalid input in IntelliJ IDEA."),
+    ("idea_fractional_run.png", "Figure 3. Fractional division in the IntelliJ IDEA Run console."),
+    ("idea_test_results.png", "Figure 4. Seven test cases in the IntelliJ IDEA terminal."),
 ]
 if all((SRC / name).is_file() for name, _ in evidence_specs):
     evidence_md = "\n\n".join(f"![{caption}](report_sources/{name})\n\n{caption}" for name, caption in evidence_specs)

@@ -124,7 +124,7 @@ Each row represents a separate run. The expected and actual columns show the fin
 <!-- page: 7 -->
 ## 3.4 Execution Evidence
 
-The compiler diagnostic shows why the starter condition cannot compile. The valid run shows that the revised condition and floating point calculation produce a fractional result. Separate runs confirm that invalid input and a zero divisor are handled with clear messages.
+The IntelliJ IDEA Run console shows the result for 7 divided by 2 and a normal exit. The seven cases were also executed from the IntelliJ IDEA terminal to check the expected results and the handling of invalid or incomplete input.
 
 {{EVIDENCE}}
 

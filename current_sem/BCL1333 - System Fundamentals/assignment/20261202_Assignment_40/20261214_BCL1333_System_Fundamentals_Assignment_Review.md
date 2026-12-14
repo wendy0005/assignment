@@ -189,23 +189,15 @@ Each row represents a separate run. The expected and actual columns show the fin
 <!-- page: 7 -->
 ## 3.4 Execution Evidence
 
-The compiler diagnostic shows why the starter condition cannot compile. The valid run shows that the revised condition and floating point calculation produce a fractional result. Separate runs confirm that invalid input and a zero divisor are handled with clear messages.
+The IntelliJ IDEA Run console shows the result for 7 divided by 2 and a normal exit. The seven cases were also executed from the IntelliJ IDEA terminal to check the expected results and the handling of invalid or incomplete input.
 
-Command line evidence from OpenJDK. IntelliJ IDEA screenshots are pending.
+![Figure 3. Fractional division in the IntelliJ IDEA Run console.](report_sources/idea_fractional_run.png)
 
-```text
-DivisionProgram.java:15: error: incompatible types: int cannot be converted to boolean
-        if (denominator = 0) {
-                        ^
-1 error
+Figure 3. Fractional division in the IntelliJ IDEA Run console.
 
-Fractional division (7, 2)
-Division result: 3.5
-Zero divisor (15, 0)
-Error: Division by zero is not allowed.
-Letters (8, abc)
-Error: Enter a whole number in the Java int range.
-```
+![Figure 4. Seven test cases in the IntelliJ IDEA terminal.](report_sources/idea_test_results.png)
+
+Figure 4. Seven test cases in the IntelliJ IDEA terminal.
 
 <!-- page: 8 -->
 # AI Use Declaration and References
