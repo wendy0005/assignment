@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>BCL1333 System Fundamentals Assignment</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: #e5e5e5;
+  font-family: Calibri, Arial, "Helvetica Neue", sans-serif;
+  font-size: 12pt; color: #202A34;
+}
+.sheet {
+  width: 210mm; height: 297mm; background: #ffffff;
+  margin: 0 auto; position: relative; break-after: page;
+  padding: 18mm 20mm 22mm 20mm; overflow: hidden;
+}
+.sheet:last-of-type { break-after: auto; }
+.header {
+  height: 8mm; position: absolute; left: 20mm; right: 20mm; top: 8mm;
+  border-bottom: 0.5pt solid #B8C7D3; font-size: 9.5pt; color: #4A5B6B;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.cover .header { display: none; }
+.content { height: 252mm; position: relative; }
+.footer {
+  position: absolute; bottom: 8mm; left: 20mm; right: 20mm;
+  border-top: 0.5pt solid #B8C7D3; padding-top: 4pt;
+  display: flex; justify-content: space-between; font-size: 9.5pt; color: #4A5B6B;
+}
+.cover .footer { display: none; }
+h1 {
+  font-size: 15.5pt; font-weight: 700; color: #173D57;
+  border-bottom: 1pt solid #B8C7D3; padding-bottom: 3pt;
+  margin: 0 0 8pt 0; line-height: 1.25;
+}
+h1:not(:first-child) { margin-top: 12pt; }
+h2 {
+  font-size: 12.5pt; font-weight: 700; color: #173D57;
+  margin: 9pt 0 5pt 0; line-height: 1.25;
+}
+p {
+  font-size: 12pt; line-height: 1.5; margin: 0 0 6pt 0;
+  text-align: justify; orphans: 2; widows: 2;
+}
+table {
+  width: 100%; border-collapse: collapse; margin: 4pt 0 8pt 0;
+  table-layout: fixed; font-size: 10pt; line-height: 1.25;
+}
+th, td {
+  padding: 4.5pt 5.5pt; border: 0.5pt solid #BBC7D2;
+  vertical-align: top; overflow-wrap: break-word;
+}
+th { font-weight: 700; background: #F7F9FC; color: #173D57; text-align: left; }
+.caption {
+  font-size: 10pt; font-weight: 700; color: #173D57;
+  margin: 5pt 0 3pt 0; text-align: left;
+}
+pre, code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+pre {
+  background: #F7F9FC; border: 0.5pt solid #BBC7D2; border-radius: 4pt;
+  padding: 6pt 8pt; font-size: 8pt; line-height: 1.26;
+  overflow-x: hidden; white-space: pre-wrap; margin: 4pt 0 6pt 0;
+}
+code { font-size: 9.5pt; background: #F7F9FC; padding: 0 2pt; border-radius: 2pt; }
+pre code { background: none; padding: 0; font-size: 8pt; }
+.mermaid {
+  background: #F7F9FC; border: 0.5pt solid #BBC7D2; border-radius: 4pt;
+  padding: 5pt; margin: 4pt 0; text-align: center;
+}
+.mermaid svg { max-width: 100% !important; max-height: 61mm !important; height: auto !important; }
+#page-6 table th, #page-6 table td { padding: 2.5pt 4.5pt; font-size: 8.8pt; line-height: 1.15; }
+.cover { padding-top: 22mm; }
+.cover-top p { text-align: left; margin: 0 0 4pt 0; font-weight: 700; color: #173D57; }
+.cover-top .uni { font-size: 18pt; letter-spacing: 0.5pt; }
+.cover-top .faculty { font-size: 11.5pt; color: #4A5B6B; }
+.cover-top .programme { font-size: 11.5pt; color: #4A5B6B; margin-bottom: 18mm; }
+.cover-main { border-left: 3pt solid #173D57; padding-left: 12pt; margin-bottom: 22mm; }
+.cover-main .course-code { font-size: 13pt; font-weight: 700; color: #173D57; margin: 0 0 6pt 0; text-align: left; }
+.cover-main .cover-title { font-size: 26pt; border: none; margin: 0 0 8pt 0; padding: 0; line-height: 1.15; }
+.cover-main .cover-subtitle { font-size: 14pt; color: #4A5B6B; margin: 0 0 8pt 0; text-align: left; }
+.cover-main .semester { font-size: 11.5pt; font-weight: 700; color: #173D57; margin: 0; text-align: left; }
+.declaration { margin-top: 12mm; }
+.declaration .decl-head { font-size: 12pt; font-weight: 700; color: #173D57; text-align: left; margin-bottom: 4pt; }
+.declaration .decl-text { font-size: 10.5pt; line-height: 1.4; margin-bottom: 8pt; }
+.decl-table th:nth-child(1), .decl-table td:nth-child(1) { width: 10%; text-align: center; }
+.decl-table th:nth-child(2), .decl-table td:nth-child(2) { width: 38%; }
+.decl-table th:nth-child(3), .decl-table td:nth-child(3) { width: 26%; }
+.decl-table th:nth-child(4), .decl-table td:nth-child(4) { width: 26%; }
+.contents { margin-bottom: 14pt; }
+.contents a {
+  display: flex; justify-content: space-between; gap: 8pt;
+  margin: 0 0 4pt 0; font-size: 11.5pt; line-height: 1.3;
+  color: #202A34; text-decoration: none;
+}
+.contents a span:first-child { flex: 1; border-bottom: 1pt dotted #BBC7D2; }
+.contents a.sub { padding-left: 14pt; font-size: 11pt; }
+.contents a span:last-child { min-width: 18pt; text-align: right; }
+.references p { text-align: left; padding-left: 20pt; text-indent: -20pt; line-height: 1.5; margin-bottom: 9pt; font-size: 11.5pt; }
+.references a { color: #173D57; text-decoration: none; overflow-wrap: anywhere; }
+@media print { html, body { background: #ffffff; } .sheet { margin: 0; box-shadow: none; } }
+
+.contents .footer { display: flex; }
+.cover .content { height: 220mm; }
+.cover .cover-top, .cover .cover-main { text-align: center; }
+.cover .cover-top p, .cover .cover-main p { text-align: center; }
+.cover .cover-main { border: none; padding: 0; margin-bottom: 12mm; }
+.cover .decl-table td { height: 28px; }
+.cover .review-label { margin-top: 9mm; text-align: center; font-size: 10pt; }
+.evidence-shot { display: block; margin: 4pt auto 7pt; max-width: 100%; max-height: 92mm; border: 1px solid #BBC7D2; }
+a { color: #173D57; overflow-wrap: anywhere; }
+#page-7 th:nth-child(1) { width: 17%; }
+#page-7 th:nth-child(2) { width: 19%; }
+#page-7 th:nth-child(3), #page-7 th:nth-child(4) { width: 26%; }
+#page-7 th:nth-child(5) { width: 12%; }
+@font-face { font-family: Calibri; font-weight: 400; src: url("file:///Applications/Microsoft%20Word.app/Contents/Resources/DFonts/Calibri.ttf") format("truetype"); }@font-face { font-family: Calibri; font-weight: 700; src: url("file:///Applications/Microsoft%20Word.app/Contents/Resources/DFonts/Calibrib.ttf") format("truetype"); }</style>
+</head><body><section class="sheet cover" id="cover"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content">
+<div class="cover-top">
+  <p class="faculty">FACULTY OF ENGINEERING, BUILT ENVIRONMENT, AND INFORMATION TECHNOLOGY (FOEBEIT)</p>
+  <p class="programme">BACHELOR IN COMPUTER SCIENCE - ODL</p>
+</div>
+<div class="cover-main">
+  <p class="course-code">BCL1333 SYSTEM FUNDAMENTALS</p>
+  <p class="semester">SEMESTER SEPTEMBER–DECEMBER 2026</p>
+  <h1 class="cover-title">Assignment 40%</h1>
+</div>
+<div class="declaration">
+  <p class="decl-head">Declaration</p>
+  <p class="decl-text">We confirm that we have read and shall comply with all the terms and conditions of assessment’s plagiarism policy. We declare that this proposal report is free from all forms of plagiarism and for all intents and purposes is my own properly derived work.</p>
+  <table class="decl-table">
+    <thead><tr><th>No.</th><th>Student Full Name</th><th>Student ID</th><th>Signature</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Chan Jing Yi</td><td>SUOL2500321</td><td></td></tr>
+      <tr><td>2</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="review-label">Working draft for student review</p>
+</div>
+</div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span></span></footer></section><section class="sheet main" id="page-1"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>Assessment Criteria from the Brief</h1>
+<p>The table reproduces the criterion titles and marks published in the assignment brief. The SPARK assignment entry did not provide a separate rubric.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Assessment criterion</th>
+<th style="text-align: right;">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Investigation and explanation</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Application design</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Performance analysis</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Limitations and recommendations</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Virtualization proposal</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Benefits and limitations</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>System performance analysis</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Final recommendation</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Program development and debugging</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Error handling</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Testing and debugging</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Evidence and code quality</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>1</span></footer></section><section class="sheet main" id="page-2"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>Table of Contents</h1><div class="contents"><a href="#page-1"><span>Assessment Criteria from the Brief</span><span>1</span></a><a href="#page-3"><span>1. Parallel Computing and Multicore Systems</span><span>3</span></a><a class="sub" href="#page-3"><span>1.1 Investigation and Explanation</span><span>3</span></a><a class="sub" href="#page-3"><span>1.2 Application Design</span><span>3</span></a><a class="sub" href="#page-4"><span>1.3 Performance Analysis</span><span>4</span></a><a class="sub" href="#page-4"><span>1.4 Limitations and Recommendation</span><span>4</span></a><a href="#page-5"><span>2. Virtualization and System Performance</span><span>5</span></a><a class="sub" href="#page-5"><span>2.1 Virtualization Proposal</span><span>5</span></a><a class="sub" href="#page-5"><span>2.2 Benefits and Limitations</span><span>5</span></a><a class="sub" href="#page-6"><span>2.3 System Performance Analysis</span><span>6</span></a><a class="sub" href="#page-6"><span>2.4 Final Recommendation</span><span>6</span></a><a href="#page-7"><span>3. Error Handling and Debugging in Java</span><span>7</span></a><a class="sub" href="#page-7"><span>3.1 Program Development and Debugging</span><span>7</span></a><a class="sub" href="#page-8"><span>3.2 Error Handling</span><span>8</span></a><a class="sub" href="#page-8"><span>3.3 Testing and Debugging</span><span>8</span></a><a class="sub" href="#page-9"><span>3.4 Execution Evidence</span><span>9</span></a><a href="#page-10"><span>AI Use Declaration and References</span><span>10</span></a><a class="sub" href="#page-10"><span>AI Use Declaration</span><span>10</span></a><a class="sub" href="#page-10"><span>References</span><span>10</span></a></div></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>2</span></footer></section><section class="sheet main" id="page-3"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>1. Parallel Computing and Multicore Systems</h1>
+<h2>1.1 Investigation and Explanation</h2>
+<p>The image processor currently finishes one image before starting the next. Its images can be resized, filtered or converted independently, so multiple worker threads can apply the same operation to different images at the same time. This is data parallelism. A multicore processor supplies separate execution cores for those workers while sharing resources such as main memory. The operating system schedules runnable workers on available cores (IBM, 2024).</p>
+<div class="mermaid"><svg id="bcl-diagram-0" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1725.65625px;" viewBox="0 0 1725.65625 388" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#bcl-diagram-0{font-family:Calibri,Arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#bcl-diagram-0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#bcl-diagram-0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#bcl-diagram-0 .error-icon{fill:#552222;}#bcl-diagram-0 .error-text{fill:#552222;stroke:#552222;}#bcl-diagram-0 .edge-thickness-normal{stroke-width:1px;}#bcl-diagram-0 .edge-thickness-thick{stroke-width:3.5px;}#bcl-diagram-0 .edge-pattern-solid{stroke-dasharray:0;}#bcl-diagram-0 .edge-thickness-invisible{stroke-width:0;fill:none;}#bcl-diagram-0 .edge-pattern-dashed{stroke-dasharray:3;}#bcl-diagram-0 .edge-pattern-dotted{stroke-dasharray:2;}#bcl-diagram-0 .marker{fill:#666;stroke:#666;}#bcl-diagram-0 .marker.cross{stroke:#666;}#bcl-diagram-0 svg{font-family:Calibri,Arial,sans-serif;font-size:16px;}#bcl-diagram-0 p{margin:0;}#bcl-diagram-0 .label{font-family:Calibri,Arial,sans-serif;color:#000000;}#bcl-diagram-0 .cluster-label text{fill:#333;}#bcl-diagram-0 .cluster-label span{color:#333;}#bcl-diagram-0 .cluster-label span p{background-color:transparent;}#bcl-diagram-0 .label text,#bcl-diagram-0 span{fill:#000000;color:#000000;}#bcl-diagram-0 .node rect,#bcl-diagram-0 .node circle,#bcl-diagram-0 .node ellipse,#bcl-diagram-0 .node polygon,#bcl-diagram-0 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#bcl-diagram-0 .rough-node .label text,#bcl-diagram-0 .node .label text,#bcl-diagram-0 .image-shape .label,#bcl-diagram-0 .icon-shape .label{text-anchor:middle;}#bcl-diagram-0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#bcl-diagram-0 .rough-node .label,#bcl-diagram-0 .node .label,#bcl-diagram-0 .image-shape .label,#bcl-diagram-0 .icon-shape .label{text-align:center;}#bcl-diagram-0 .node.clickable{cursor:pointer;}#bcl-diagram-0 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#bcl-diagram-0 .arrowheadPath{fill:#333333;}#bcl-diagram-0 .edgePath .path{stroke:#666;stroke-width:2.0px;}#bcl-diagram-0 .flowchart-link{stroke:#666;fill:none;}#bcl-diagram-0 .edgeLabel{background-color:white;text-align:center;}#bcl-diagram-0 .edgeLabel p{background-color:white;}#bcl-diagram-0 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#bcl-diagram-0 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#bcl-diagram-0 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#bcl-diagram-0 .cluster text{fill:#333;}#bcl-diagram-0 .cluster span{color:#333;}#bcl-diagram-0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Calibri,Arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#bcl-diagram-0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#bcl-diagram-0 rect.text{fill:none;stroke-width:0;}#bcl-diagram-0 .icon-shape,#bcl-diagram-0 .image-shape{background-color:white;text-align:center;}#bcl-diagram-0 .icon-shape p,#bcl-diagram-0 .image-shape p{background-color:white;padding:2px;}#bcl-diagram-0 .icon-shape rect,#bcl-diagram-0 .image-shape rect{opacity:0.5;background-color:white;fill:white;}#bcl-diagram-0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#bcl-diagram-0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#bcl-diagram-0 :root{--mermaid-font-family:Calibri,Arial,sans-serif;}</style><g><marker id="bcl-diagram-0_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="bcl-diagram-0_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="bcl-diagram-0_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="bcl-diagram-0_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="bcl-diagram-0_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="bcl-diagram-0_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="root" transform="translate(0, 0)"><g class="clusters"><g class="cluster" id="P" data-look="classic"><rect style="" x="8" y="8" width="913.34375" height="372"></rect><g class="cluster-label" transform="translate(394.2109375, 8)"><foreignObject width="140.921875" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Parallel · four workers</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M337.306,94.5L304.815,100.75C272.324,107,207.342,119.5,174.851,131.333C142.359,143.167,142.359,154.333,142.359,159.917L142.359,165.5" id="L_Q_P1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Q_P1_0" data-points="W3sieCI6MzM3LjMwNjQ1MTYxMjkwMzIzLCJ5Ijo5NC41fSx7IngiOjE0Mi4zNTkzNzUsInkiOjEzMn0seyJ4IjoxNDIuMzU5Mzc1LCJ5IjoxNjkuNX1d" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M422.217,94.5L411.386,100.75C400.556,107,378.895,119.5,368.065,131.333C357.234,143.167,357.234,154.333,357.234,159.917L357.234,165.5" id="L_Q_P2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Q_P2_0" data-points="W3sieCI6NDIyLjIxNjczMzg3MDk2Nzc0LCJ5Ijo5NC41fSx7IngiOjM1Ny4yMzQzNzUsInkiOjEzMn0seyJ4IjozNTcuMjM0Mzc1LCJ5IjoxNjkuNX1d" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M507.127,94.5L517.957,100.75C528.788,107,550.449,119.5,561.279,131.333C572.109,143.167,572.109,154.333,572.109,159.917L572.109,165.5" id="L_Q_P3_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Q_P3_0" data-points="W3sieCI6NTA3LjEyNzAxNjEyOTAzMjI2LCJ5Ijo5NC41fSx7IngiOjU3Mi4xMDkzNzUsInkiOjEzMn0seyJ4Ijo1NzIuMTA5Mzc1LCJ5IjoxNjkuNX1d" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M592.037,94.5L624.528,100.75C657.02,107,722.002,119.5,754.493,131.333C786.984,143.167,786.984,154.333,786.984,159.917L786.984,165.5" id="L_Q_P4_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_Q_P4_0" data-points="W3sieCI6NTkyLjAzNzI5ODM4NzA5NjgsInkiOjk0LjV9LHsieCI6Nzg2Ljk4NDM3NSwieSI6MTMyfSx7IngiOjc4Ni45ODQzNzUsInkiOjE2OS41fV0=" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M142.359,218.5L142.359,224.75C142.359,231,142.359,243.5,176.043,256.229C209.727,268.959,277.095,281.918,310.779,288.397L344.463,294.877" id="L_P1_M_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P1_M_0" data-points="W3sieCI6MTQyLjM1OTM3NSwieSI6MjE4LjV9LHsieCI6MTQyLjM1OTM3NSwieSI6MjU2fSx7IngiOjM0OC4zOTA2MjUsInkiOjI5NS42MzIxNTA0NzUwODI0fV0=" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M357.234,218.5L357.234,224.75C357.234,231,357.234,243.5,367.487,255.667C377.74,267.834,398.246,279.667,408.499,285.584L418.752,291.501" id="L_P2_M_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P2_M_0" data-points="W3sieCI6MzU3LjIzNDM3NSwieSI6MjE4LjV9LHsieCI6MzU3LjIzNDM3NSwieSI6MjU2fSx7IngiOjQyMi4yMTY3MzM4NzA5Njc3NCwieSI6MjkzLjV9XQ==" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M572.109,218.5L572.109,224.75C572.109,231,572.109,243.5,561.856,255.667C551.603,267.834,531.097,279.667,520.844,285.584L510.592,291.501" id="L_P3_M_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P3_M_0" data-points="W3sieCI6NTcyLjEwOTM3NSwieSI6MjE4LjV9LHsieCI6NTcyLjEwOTM3NSwieSI6MjU2fSx7IngiOjUwNy4xMjcwMTYxMjkwMzIyNiwieSI6MjkzLjV9XQ==" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M786.984,218.5L786.984,224.75C786.984,231,786.984,243.5,753.3,256.229C719.617,268.959,652.249,281.918,618.565,288.397L584.881,294.877" id="L_P4_M_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_P4_M_0" data-points="W3sieCI6Nzg2Ljk4NDM3NSwieSI6MjE4LjV9LHsieCI6Nzg2Ljk4NDM3NSwieSI6MjU2fSx7IngiOjU4MC45NTMxMjUsInkiOjI5NS42MzIxNTA0NzUwODI0fV0=" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_Q_P1_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Q_P2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Q_P3_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_Q_P4_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P1_M_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P2_M_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P3_M_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_P4_M_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="flowchart-Q-4" transform="translate(464.671875, 70)"><rect class="basic label-container" style="" x="-128.3125" y="-24.5" width="256.625" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Queue</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> of</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> independent</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> images</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-P1-5" transform="translate(142.359375, 194)"><rect class="basic label-container" style="" x="-82.4375" y="-24.5" width="164.875" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Core</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-P2-7" transform="translate(357.234375, 194)"><rect class="basic label-container" style="" x="-82.4375" y="-24.5" width="164.875" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Core</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 2</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 2</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-P3-9" transform="translate(572.109375, 194)"><rect class="basic label-container" style="" x="-82.4375" y="-24.5" width="164.875" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Core</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 3</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 3</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-P4-11" transform="translate(786.984375, 194)"><rect class="basic label-container" style="" x="-82.4375" y="-24.5" width="164.875" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Core</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 4</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 4</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-M-13" transform="translate(464.671875, 318)"><rect class="basic label-container" style="" x="-116.28125" y="-24.5" width="232.5625" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Files</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ordered</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> manifest</tspan></tspan></text></g></g></g></g></g><g class="root" transform="translate(963.34375, 126.5)"><g class="clusters"><g class="cluster" id="S" data-look="classic"><rect style="" x="8" y="8" width="746.3125" height="119"></rect><g class="cluster-label" transform="translate(304.2109375, 8)"><foreignObject width="153.890625" height="24"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>Sequential · one worker</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M157.078,67.5L163.328,67.5C169.578,67.5,182.078,67.5,193.911,67.5C205.745,67.5,216.911,67.5,222.495,67.5L228.078,67.5" id="L_S1_S2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S1_S2_0" data-points="W3sieCI6MTU3LjA3ODEyNSwieSI6NjcuNX0seyJ4IjoxOTQuNTc4MTI1LCJ5Ijo2Ny41fSx7IngiOjIzMi4wNzgxMjUsInkiOjY3LjV9XQ==" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M343.656,67.5L349.906,67.5C356.156,67.5,368.656,67.5,380.49,67.5C392.323,67.5,403.49,67.5,409.073,67.5L414.656,67.5" id="L_S2_S3_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S2_S3_0" data-points="W3sieCI6MzQzLjY1NjI1LCJ5Ijo2Ny41fSx7IngiOjM4MS4xNTYyNSwieSI6NjcuNX0seyJ4Ijo0MTguNjU2MjUsInkiOjY3LjV9XQ==" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path><path d="M530.234,67.5L536.484,67.5C542.734,67.5,555.234,67.5,567.068,67.5C578.901,67.5,590.068,67.5,595.651,67.5L601.234,67.5" id="L_S3_S4_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_S3_S4_0" data-points="W3sieCI6NTMwLjIzNDM3NSwieSI6NjcuNX0seyJ4Ijo1NjcuNzM0Mzc1LCJ5Ijo2Ny41fSx7IngiOjYwNS4yMzQzNzUsInkiOjY3LjV9XQ==" marker-end="url(#bcl-diagram-0_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_S1_S2_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S2_S3_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_S3_S4_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="flowchart-S1-0" transform="translate(101.2890625, 67.5)"><rect class="basic label-container" style="" x="-55.7890625" y="-24.5" width="111.578125" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-S2-1" transform="translate(287.8671875, 67.5)"><rect class="basic label-container" style="" x="-55.7890625" y="-24.5" width="111.578125" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 2</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-S3-2" transform="translate(474.4453125, 67.5)"><rect class="basic label-container" style="" x="-55.7890625" y="-24.5" width="111.578125" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 3</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-S4-3" transform="translate(661.0234375, 67.5)"><rect class="basic label-container" style="" x="-55.7890625" y="-24.5" width="111.578125" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Image</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 4</tspan></tspan></text></g></g></g></g></g></g></g></g></svg></div>
+
+<p class="caption">Figure 1. Sequential and parallel execution of four independent images.</p>
+
+<h2>1.2 Application Design</h2>
+<p>Assign a unique input index and output path to each image. A coordinator feeds image paths into a bounded queue and starts a pool of four workers as the initial configuration for a workstation with four physical cores. Each worker takes the next available image, decodes it into its own buffer, applies the transformation, and writes the result to its assigned path. Pulling work from the shared queue allows a worker that finishes a small image to take another while a larger one is still processing.</p>
+<p>Each worker returns the input index, output path and completion status. The coordinator waits for all tasks to finish and writes a manifest sorted by input index. A corrupt image produces a failure entry with its input path, allowing the batch to retain successfully processed files. Keeping a bounded queue and separate output paths limits memory pressure and avoids write conflicts.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>3</span></footer></section><section class="sheet main" id="page-4"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>1.3 Performance Analysis</h2>
+<p>Table 1 presents hypothetical end to end timings. The model assumes four physical cores, 100 ms per image on one worker, 50 ms per batch for setup and manifest creation, and an extra 40 ms to start and dispatch the parallel workers. Each parallel wave takes 105 ms, including an assumed 5% overhead. Image tasks are indivisible and take equal time. Therefore, a batch of 10 images needs three waves across four cores.</p>
+<p>For a batch of n images, sequential time is Tₛ = 50 + 100n ms. Parallel time is Tₚ = 90 + 105 × ceil(n / 4) ms. The ceil function rounds up to the next whole number. For 10 images, Tₛ = 1,050 ms and Tₚ = 90 + (105 × 3) = 405 ms. Dividing Tₛ by Tₚ gives a speedup of 2.59.</p>
+<p class="caption">Table 1. Hypothetical sequential and four core performance.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Images</th>
+<th style="text-align: right;">Sequential time (ms)</th>
+<th style="text-align: right;">Parallel time (ms)</th>
+<th style="text-align: right;">Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">195</td>
+<td style="text-align: right;">0.77×</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,050</td>
+<td style="text-align: right;">405</td>
+<td style="text-align: right;">2.59×</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">10,050</td>
+<td style="text-align: right;">2,715</td>
+<td style="text-align: right;">3.70×</td>
+</tr>
+<tr>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">100,050</td>
+<td style="text-align: right;">26,340</td>
+<td style="text-align: right;">3.80×</td>
+</tr>
+</tbody>
+</table>
+<p>The speedup changes as the workload grows. A single image leaves three workers idle, and starting the pool adds 45 ms to elapsed time under the model. At 100 images the fixed costs account for a smaller share of the total, so the speedup reaches 3.70×. It approaches 400 / 105 ≈ 3.81 for large workloads in this model. Real gains may level off sooner as I/O and memory contention increase.</p>
+<h2>1.4 Limitations and Recommendation</h2>
+<p>The first limitation is serial work and coordination. Reading the input list, dispatching tasks and writing the final manifest consume time outside the parallel transformation. Amdahl (1967) shows how serial work constrains overall speedup. Uneven image sizes can also leave the last worker active while the others are idle.</p>
+<p>The second limitation is shared bandwidth. Several workers decoding large images can saturate the same storage device or memory bus. More workers can then increase contention without producing more completed images per second. The company should pilot a bounded worker pool for batch jobs, measure end to end time and memory on representative files with one, two and four workers, and keep sequential processing for small batches if measured startup costs outweigh the gain.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>4</span></footer></section><section class="sheet main" id="page-5"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>2. Virtualization and System Performance</h1>
+<h2>2.1 Virtualization Proposal</h2>
+<p>The university should deploy Oracle VirtualBox as a hosted hypervisor on Windows 11 lab workstations. The host OS manages physical devices and runs the hypervisor. The hypervisor presents virtual processors, memory, disks and network adapters to each VM. A VM is an isolated software computer built from those virtual devices. Its guest OS runs the programming tools independently of the host and other guests (Oracle, n.d.).</p>
+<div class="mermaid"><svg id="bcl-diagram-1" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 784.484375px;" viewBox="0 0 784.484375 432.3999938964844" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#bcl-diagram-1{font-family:Calibri,Arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#bcl-diagram-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#bcl-diagram-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#bcl-diagram-1 .error-icon{fill:#552222;}#bcl-diagram-1 .error-text{fill:#552222;stroke:#552222;}#bcl-diagram-1 .edge-thickness-normal{stroke-width:1px;}#bcl-diagram-1 .edge-thickness-thick{stroke-width:3.5px;}#bcl-diagram-1 .edge-pattern-solid{stroke-dasharray:0;}#bcl-diagram-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#bcl-diagram-1 .edge-pattern-dashed{stroke-dasharray:3;}#bcl-diagram-1 .edge-pattern-dotted{stroke-dasharray:2;}#bcl-diagram-1 .marker{fill:#666;stroke:#666;}#bcl-diagram-1 .marker.cross{stroke:#666;}#bcl-diagram-1 svg{font-family:Calibri,Arial,sans-serif;font-size:16px;}#bcl-diagram-1 p{margin:0;}#bcl-diagram-1 .label{font-family:Calibri,Arial,sans-serif;color:#000000;}#bcl-diagram-1 .cluster-label text{fill:#333;}#bcl-diagram-1 .cluster-label span{color:#333;}#bcl-diagram-1 .cluster-label span p{background-color:transparent;}#bcl-diagram-1 .label text,#bcl-diagram-1 span{fill:#000000;color:#000000;}#bcl-diagram-1 .node rect,#bcl-diagram-1 .node circle,#bcl-diagram-1 .node ellipse,#bcl-diagram-1 .node polygon,#bcl-diagram-1 .node path{fill:#eee;stroke:#999;stroke-width:1px;}#bcl-diagram-1 .rough-node .label text,#bcl-diagram-1 .node .label text,#bcl-diagram-1 .image-shape .label,#bcl-diagram-1 .icon-shape .label{text-anchor:middle;}#bcl-diagram-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#bcl-diagram-1 .rough-node .label,#bcl-diagram-1 .node .label,#bcl-diagram-1 .image-shape .label,#bcl-diagram-1 .icon-shape .label{text-align:center;}#bcl-diagram-1 .node.clickable{cursor:pointer;}#bcl-diagram-1 .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#bcl-diagram-1 .arrowheadPath{fill:#333333;}#bcl-diagram-1 .edgePath .path{stroke:#666;stroke-width:2.0px;}#bcl-diagram-1 .flowchart-link{stroke:#666;fill:none;}#bcl-diagram-1 .edgeLabel{background-color:white;text-align:center;}#bcl-diagram-1 .edgeLabel p{background-color:white;}#bcl-diagram-1 .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#bcl-diagram-1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#bcl-diagram-1 .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#bcl-diagram-1 .cluster text{fill:#333;}#bcl-diagram-1 .cluster span{color:#333;}#bcl-diagram-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Calibri,Arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#bcl-diagram-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#bcl-diagram-1 rect.text{fill:none;stroke-width:0;}#bcl-diagram-1 .icon-shape,#bcl-diagram-1 .image-shape{background-color:white;text-align:center;}#bcl-diagram-1 .icon-shape p,#bcl-diagram-1 .image-shape p{background-color:white;padding:2px;}#bcl-diagram-1 .icon-shape rect,#bcl-diagram-1 .image-shape rect{opacity:0.5;background-color:white;fill:white;}#bcl-diagram-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#bcl-diagram-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#bcl-diagram-1 :root{--mermaid-font-family:Calibri,Arial,sans-serif;}</style><g><marker id="bcl-diagram-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="bcl-diagram-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="bcl-diagram-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="bcl-diagram-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="bcl-diagram-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="bcl-diagram-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M106.523,83.4L106.523,89.033C106.523,94.667,106.523,105.933,129.224,116.74C151.924,127.546,197.324,137.892,220.025,143.065L242.725,148.238" id="L_A_V_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_V_0" data-points="W3sieCI6MTA2LjUyMzQzNzUsInkiOjgzLjM5OTk5NzcxMTE4MTY0fSx7IngiOjEwNi41MjM0Mzc1LCJ5IjoxMTcuMTk5OTk2OTQ4MjQyMTl9LHsieCI6MjQ2LjYyNSwieSI6MTQ5LjEyNjM5ODk0ODk4MTR9XQ==" marker-end="url(#bcl-diagram-1_flowchart-v2-pointEnd)"></path><path d="M362.359,92.2L362.359,96.367C362.359,100.533,362.359,108.867,362.359,116.533C362.359,124.2,362.359,131.2,362.359,134.7L362.359,138.2" id="L_B_V_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_V_0" data-points="W3sieCI6MzYyLjM1OTM3NSwieSI6OTIuMTk5OTk2OTQ4MjQyMTl9LHsieCI6MzYyLjM1OTM3NSwieSI6MTE3LjE5OTk5Njk0ODI0MjE5fSx7IngiOjM2Mi4zNTkzNzUsInkiOjE0Mi4xOTk5OTY5NDgyNDIyfV0=" marker-end="url(#bcl-diagram-1_flowchart-v2-pointEnd)"></path><path d="M648.078,83.4L648.078,89.033C648.078,94.667,648.078,105.933,620.401,117.214C592.723,128.495,537.368,139.79,509.691,145.438L482.013,151.085" id="L_C_V_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_V_0" data-points="W3sieCI6NjQ4LjA3ODEyNSwieSI6ODMuMzk5OTk3NzExMTgxNjR9LHsieCI6NjQ4LjA3ODEyNSwieSI6MTE3LjE5OTk5Njk0ODI0MjE5fSx7IngiOjQ3OC4wOTM3NSwieSI6MTUxLjg4NDc2NjI2MzU2NDR9XQ==" marker-end="url(#bcl-diagram-1_flowchart-v2-pointEnd)"></path><path d="M362.359,208.8L362.359,212.967C362.359,217.133,362.359,225.467,362.359,233.133C362.359,240.8,362.359,247.8,362.359,251.3L362.359,254.8" id="L_V_H_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_V_H_0" data-points="W3sieCI6MzYyLjM1OTM3NSwieSI6MjA4Ljc5OTk5NTQyMjM2MzI4fSx7IngiOjM2Mi4zNTkzNzUsInkiOjIzMy43OTk5OTU0MjIzNjMyOH0seyJ4IjozNjIuMzU5Mzc1LCJ5IjoyNTguNzk5OTk1NDIyMzYzM31d" marker-end="url(#bcl-diagram-1_flowchart-v2-pointEnd)"></path><path d="M362.359,307.8L362.359,311.967C362.359,316.133,362.359,324.467,362.359,332.133C362.359,339.8,362.359,346.8,362.359,350.3L362.359,353.8" id="L_H_P_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_H_P_0" data-points="W3sieCI6MzYyLjM1OTM3NSwieSI6MzA3Ljc5OTk5NTQyMjM2MzN9LHsieCI6MzYyLjM1OTM3NSwieSI6MzMyLjc5OTk5NTQyMjM2MzN9LHsieCI6MzYyLjM1OTM3NSwieSI6MzU3Ljc5OTk5NTQyMjM2MzN9XQ==" marker-end="url(#bcl-diagram-1_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_V_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_V_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C_V_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_V_H_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_H_P_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="flowchart-A-0" transform="translate(106.5234375, 50.099998474121094)"><rect class="basic label-container" style="" x="-98.5234375" y="-33.29999923706055" width="197.046875" height="66.5999984741211"></rect><g class="label" style="" transform="translate(0, -18.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Java</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> lab</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> VM</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Ubuntu</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> JDK</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> IDE</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-V-1" transform="translate(362.359375, 175.49999618530273)"><rect class="basic label-container" style="" x="-115.734375" y="-33.29999923706055" width="231.46875" height="66.5999984741211"></rect><g class="label" style="" transform="translate(0, -18.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Hosted</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> hypervisor</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Oracle</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">VirtualBox</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-B-2" transform="translate(362.359375, 50.099998474121094)"><rect class="basic label-container" style="" x="-107.3125" y="-42.099998474121094" width="214.625" height="84.19999694824219"></rect><g class="label" style="" transform="translate(0, -27.099998474121094)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Systems</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> lab</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> VM</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Debian</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> C</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> compiler</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan></tspan><tspan class="text-outer-tspan" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">debugger</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-C-4" transform="translate(648.078125, 50.099998474121094)"><rect class="basic label-container" style="" x="-128.40625" y="-33.29999923706055" width="256.8125" height="66.5999984741211"></rect><g class="label" style="" transform="translate(0, -18.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Database</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> lab</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> VM</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Ubuntu</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SQL</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> server</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> client</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-H-7" transform="translate(362.359375, 283.2999954223633)"><rect class="basic label-container" style="" x="-101.5859375" y="-24.5" width="203.171875" height="49"></rect><g class="label" style="" transform="translate(0, -9.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Host</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> OS</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Windows</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 11</tspan></tspan></text></g></g></g><g class="node default" id="flowchart-P-9" transform="translate(362.359375, 391.0999946594238)"><rect class="basic label-container" style="" x="-123.515625" y="-33.29999923706055" width="247.03125" height="66.5999984741211"></rect><g class="label" style="" transform="translate(0, -18.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Workstation</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> hardware</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> ·</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> CPU,</tspan></tspan><tspan class="text-outer-tspan" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">RAM,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> SSD</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> and</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> network</tspan></tspan></text></g></g></g></g></g></g></svg></div>
+
+<p class="caption">Figure 2. Workstation virtualization with a separate guest environment for each subject.</p>
+
+<h2>2.2 Benefits and Limitations</h2>
+<p>Separate guest images allow the Java, systems and database subjects to keep their own software and library versions. Each class launches the relevant VM while the host remains available for the next class. Students can test installations inside a guest without modifying the host setup. Shared folders and network access still need deliberate configuration because they create connections between environments.</p>
+<p>Technicians can distribute a standard image and use a clean snapshot or replacement copy to restore a damaged VM. They still need to patch the host, hypervisor and guest images and reserve disk space for snapshots. Running guests compete for physical CPU, memory and storage throughput. The proposed lab should verify hardware virtualization support, measure host memory use and retain SSD capacity for images, snapshots and student files (Oracle, n.d.).</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>5</span></footer></section><section class="sheet main" id="page-6"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>2.3 System Performance Analysis</h2>
+<p>Table 2 is a theoretical comparison for an eight core workstation with 16 GB RAM, a 512 GB NVMe SSD and one active Linux guest. vCPUs help when builds can run multiple tasks at once. Guest RAM determines how much of the IDE, compiler and database can stay resident. The virtual disk capacity limits how many tools and projects fit, while host SSD activity and disk allocation influence responsiveness during builds and updates (Oracle, n.d.).</p>
+<p class="caption">Table 2. Expected performance for three VM configurations on the assumed workstation.</p>
+
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>vCPU, RAM, disk</th>
+<th>Expected performance</th>
+<th>Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>1 vCPU, 2 GB, 20 GB dynamic</td>
+<td>Adequate for a shell and small C programs</td>
+<td>IDE indexing and database work may trigger guest paging. The volume can fill after updates.</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td>4 vCPUs, 8 GB, 40 GB fixed</td>
+<td>Supports IDE indexing, parallel builds and modest local databases</td>
+<td>Leaves about 8 GB before host and hypervisor use. One active guest is the practical default.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>6 vCPUs, 12 GB, 60 GB fixed</td>
+<td>More capacity for a large build or larger database</td>
+<td>Leaves about 4 GB before overhead. Host pressure can erase the performance gain.</td>
+</tr>
+</tbody>
+</table>
+<p>A dynamic disk grows as data is written, conserving initial host disk space. A fixed disk reserves its capacity in advance, simplifying capacity planning for consistently used lab images. The balanced configuration gives the guest room for a typical IDE and enough vCPUs to benefit from builds that support concurrent tasks. It also leaves more headroom for the host than the high configuration (Oracle, n.d.).</p>
+<h2>2.4 Final Recommendation</h2>
+<p>Adopt hosted virtualization with the balanced configuration as the default and keep the basic guest for command line sessions. Start with one active VM per workstation. During a pilot, record launch and build times, observe host memory pressure and verify free SSD capacity after creating snapshots. Maintain a versioned baseline for each subject so staff can update tools centrally and students can recover a consistent environment after installation or configuration errors.</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>6</span></footer></section><section class="sheet main" id="page-7"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>3. Error Handling and Debugging in Java</h1>
+<h2>3.1 Program Development and Debugging</h2>
+<p>The starter condition <code>if (denominator = 0)</code> assigns zero and produces an integer expression. Java requires a boolean condition, so compilation fails with <code>int cannot be converted to boolean</code>. Using <code>denominator == 0</code> compares the value with zero and produces a boolean. A second issue appears after compilation: with two <code>int</code> operands, <code>7 / 2</code> evaluates to <code>3</code> before assignment to a <code>double</code>. Casting the numerator before division yields <code>3.5</code> (Oracle, 2025a).</p>
+<pre><code class="language-java">import java.util.InputMismatchException;
+import java.util.Locale;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
+
+public class DivisionProgram {
+    public static void main(String[] args) {
+        try (Scanner input = new Scanner(System.in).useLocale(Locale.ROOT)) {
+            int numerator = readInteger(input, "first integer (numerator)");
+            int denominator = readInteger(input, "second integer (divisor)");
+
+            if (denominator == 0) {
+                System.out.println("Error: Division by zero is not allowed.");
+                return;
+            }
+
+            double result = (double) numerator / denominator;
+            System.out.println("Division result: " + result);
+        } catch (InputMismatchException exception) {
+            System.out.println("Error: Enter a whole number in the Java int range.");
+        } catch (NoSuchElementException exception) {
+            System.out.println("Error: Input ended before two integers were entered.");
+        }
+    }
+
+    private static int readInteger(Scanner input, String label) {
+        System.out.print("Enter the " + label + ": ");
+        return input.nextInt();
+    }
+}
+</code></pre></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>7</span></footer></section><section class="sheet main" id="page-8"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>3.2 Error Handling</h2>
+<p>A conditional check intercepts a zero divisor before the calculation. The <code>Scanner.nextInt()</code> calls are inside a <code>try</code> block. The first catch handles <code>InputMismatchException</code>, which covers letters, decimal tokens and values outside the supported integer range. The second handles exhausted input. The more specific catch appears first because <code>InputMismatchException</code> extends <code>NoSuchElementException</code>. The scanner is closed by the resource block (Oracle, 2025b).</p>
+<h2>3.3 Testing and Debugging</h2>
+<p>Each row represents a separate run. The expected and actual columns show the final output line, excluding the input prompts. Table 3 includes a fractional result to expose truncation and a valid integer boundary to check the conversion before division.</p>
+<p class="caption">Table 3. Input, expected output and actual Java execution results.</p>
+
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Input</th>
+<th>Expected output</th>
+<th>Actual output</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact division</td>
+<td>20, 4</td>
+<td>Division result: 5.0</td>
+<td>Division result: 5.0</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Fractional division</td>
+<td>7, 2</td>
+<td>Division result: 3.5</td>
+<td>Division result: 3.5</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Zero divisor</td>
+<td>15, 0</td>
+<td>Error: Division by zero is not allowed.</td>
+<td>Error: Division by zero is not allowed.</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Letters</td>
+<td>8, abc</td>
+<td>Error: Enter a whole number in the Java int range.</td>
+<td>Error: Enter a whole number in the Java int range.</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Decimal token</td>
+<td>2.5, 3</td>
+<td>Error: Enter a whole number in the Java int range.</td>
+<td>Error: Enter a whole number in the Java int range.</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Integer boundary</td>
+<td>-2147483648, -1</td>
+<td>Division result: 2.147483648E9</td>
+<td>Division result: 2.147483648E9</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Missing divisor</td>
+<td>8, EOF</td>
+<td>Error: Input ended before two integers were entered.</td>
+<td>Error: Input ended before two integers were entered.</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>8</span></footer></section><section class="sheet main" id="page-9"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h2>3.4 Execution Evidence</h2>
+<p>The compiler diagnostic shows why the starter condition cannot compile. The valid run shows that the revised condition and floating point calculation produce a fractional result. Separate runs confirm that invalid input and a zero divisor are handled with clear messages.</p>
+<p>Command line evidence from OpenJDK. IntelliJ IDEA screenshots are pending.</p>
+<pre><code class="language-text">DivisionProgram.java:15: error: incompatible types: int cannot be converted to boolean
+        if (denominator = 0) {
+                        ^
+1 error
+
+Fractional division (7, 2)
+Division result: 3.5
+Zero divisor (15, 0)
+Error: Division by zero is not allowed.
+Letters (8, abc)
+Error: Enter a whole number in the Java int range.
+</code></pre></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>9</span></footer></section><section class="sheet main" id="page-10"><div class="header"><span>BCL1333 System Fundamentals</span><span>Continuous Assessment 40% (Assignment)</span></div><div class="content"><h1>AI Use Declaration and References</h1>
+<h2>AI Use Declaration</h2>
+<p>ChatGPT provided guidance on mapping the brief to the report, checking the timing calculations, diagnosing the Java starter code, planning tests, and editing the report. The working draft contains suggested wording and a Java example for student review, modification and verification before submission.</p>
+<h2>References</h2>
+<p>Amdahl, G.M. (1967) 'Validity of the single processor approach to achieving large scale computing capabilities', <em>Proceedings of the April 18–20, 1967, Spring Joint Computer Conference</em>, pp. 483–485. Available at: <a href="https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf">CMU archival PDF</a>.</p>
+<p>IBM (2024) <em>What is parallel computing?</em> Available at: <a href="https://www.ibm.com/think/topics/parallel-computing">https://www.ibm.com/think/topics/parallel-computing</a> (Accessed: 14 December 2026).</p>
+<p>Oracle (2025a) <em>The Java Language Specification, Java SE 25 Edition. Chapter 15. Expressions</em>. Available at: <a href="https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html">https://docs.oracle.com/javase/specs/jls/se25/html/jls-15.html</a> (Accessed: 14 December 2026).</p>
+<p>Oracle (2025b) <em>Java Platform, Standard Edition 25 API Specification. Scanner</em>. Available at: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html">https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html</a> (Accessed: 14 December 2026).</p>
+<p>Oracle (n.d.) <em>Oracle VM VirtualBox User Manual, Release 7.0. Configuring Virtual Machines</em>. Available at: <a href="https://docs.oracle.com/en/virtualization/virtualbox/7.0/user/BasicConcepts.html">https://docs.oracle.com/en/virtualization/virtualbox/7.0/user/BasicConcepts.html</a> (Accessed: 14 December 2026).</p></div><footer class="footer"><span>Chan Jing Yi | SUOL2500321</span><span>10</span></footer></section>
+</body></html>
